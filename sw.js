@@ -1,4 +1,4 @@
-const CACHE_NAME = 'codice-amiibo-v2';
+const CACHE_NAME = 'codice-amiibo-v3';
 const ASSETS = [
   './',
   './index.html',

@@ -89,6 +89,15 @@
       color: #f8fafc !important;
       box-shadow: 0 0 16px rgba(46, 229, 157, 0.18);
     }
+    .figure-stage {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(46, 229, 157, 0.16), transparent 55%),
+        radial-gradient(circle at 50% 85%, rgba(230, 193, 92, 0.14), transparent 50%),
+        #060a12;
+    }
+    .figure-pedestal {
+      background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.35) 0%, rgba(46, 229, 157, 0.15) 45%, transparent 72%);
+    }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-zonai/30 selection:text-white">
@@ -116,13 +125,30 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-          <div class="flex items-center gap-2 rounded-xl border border-slate-700/70 bg-sheikah/80 px-3 py-1.5">
+          <button
+            id="favoritesBtn"
+            type="button"
+            class="flex items-center gap-2 rounded-xl border border-slate-700/70 bg-sheikah/80 px-3 py-1.5 text-left transition hover:border-triforce/70 hover:bg-sheikah"
+            title="Ver listado de favoritos"
+            aria-haspopup="dialog"
+          >
             <span class="text-xs text-slate-400">Favoritos</span>
             <span id="favoriteCount" class="text-sm font-bold text-triforce">0 / 0</span>
             <div class="hidden h-1.5 w-16 overflow-hidden rounded-full bg-slate-800 sm:block">
               <div id="favoriteBar" class="h-full bg-gradient-to-r from-triforce to-amber-300 transition-all duration-300" style="width: 0%"></div>
             </div>
-          </div>
+          </button>
+
+          <button
+            id="toggleControlsBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-sheikah/80 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-zonai/60 hover:text-zonai"
+            aria-expanded="false"
+            aria-controls="collapsibleControls"
+          >
+            <span id="toggleControlsLabel">Mostrar filtros y juegos</span>
+            <span id="toggleControlsIcon">▾</span>
+          </button>
         </div>
       </div>
     </div>
@@ -130,105 +156,124 @@
 
   <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 space-y-6">
 
-    <!-- Game Selector Tabs -->
-    <section aria-label="Selector de juego">
-      <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        <button data-game="all" class="game-tab tab-active flex flex-col items-start rounded-2xl border border-slate-700/80 bg-sheikah/70 p-3 text-left transition hover:border-slate-500">
-          <div class="flex w-full items-center justify-between gap-2">
-            <span class="font-display text-sm font-bold sm:text-base">Todos</span>
-          </div>
-          <span class="mt-1 text-xs text-slate-400">Vista comparativa global</span>
-        </button>
+    <!-- Collapsible Game Selector & Filters -->
+    <div id="collapsibleControls" class="hidden space-y-4">
+      <!-- Game Selector Tabs -->
+      <section aria-label="Selector de juego">
+        <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          <button data-game="all" class="game-tab tab-active flex flex-col items-start rounded-2xl border border-slate-700/80 bg-sheikah/70 p-3 text-left transition hover:border-slate-500">
+            <div class="flex w-full items-center justify-between gap-2">
+              <span class="font-display text-sm font-bold sm:text-base">Todos</span>
+            </div>
+            <span class="mt-1 text-xs text-slate-400">Vista comparativa global</span>
+          </button>
 
-        <button data-game="totk" class="game-tab flex flex-col items-start rounded-2xl border border-slate-700/80 bg-sheikah/70 p-3 text-left text-slate-300 transition hover:border-zonai/50">
-          <div class="flex w-full items-center justify-between gap-2">
-            <span class="font-display text-sm font-bold sm:text-base">Tears of the Kingdom</span>
-          </div>
-          <span class="mt-1 text-xs text-slate-400">Telas de paravela y armas</span>
-        </button>
+          <button data-game="totk" class="game-tab flex flex-col items-start rounded-2xl border border-slate-700/80 bg-sheikah/70 p-3 text-left text-slate-300 transition hover:border-zonai/50">
+            <div class="flex w-full items-center justify-between gap-2">
+              <span class="font-display text-sm font-bold sm:text-base">Tears of the Kingdom</span>
+            </div>
+            <span class="mt-1 text-xs text-slate-400">Telas de paravela y armas</span>
+          </button>
 
-        <button data-game="botw" class="game-tab flex flex-col items-start rounded-2xl border border-slate-700/80 bg-sheikah/70 p-3 text-left text-slate-300 transition hover:border-sheikah-cyan/50">
-          <div class="flex w-full items-center justify-between gap-2">
-            <span class="font-display text-sm font-bold sm:text-base">Breath of the Wild</span>
-          </div>
-          <span class="mt-1 text-xs text-slate-400">Cascos divinos y reliquias</span>
-        </button>
+          <button data-game="botw" class="game-tab flex flex-col items-start rounded-2xl border border-slate-700/80 bg-sheikah/70 p-3 text-left text-slate-300 transition hover:border-sheikah-cyan/50">
+            <div class="flex w-full items-center justify-between gap-2">
+              <span class="font-display text-sm font-bold sm:text-base">Breath of the Wild</span>
+            </div>
+            <span class="mt-1 text-xs text-slate-400">Cascos divinos y reliquias</span>
+          </button>
 
-        <button data-game="ootr" class="game-tab flex flex-col items-start rounded-2xl border border-slate-700/80 bg-sheikah/70 p-3 text-left text-slate-300 transition hover:border-triforce/50">
-          <div class="flex w-full items-center justify-between gap-2">
-            <span class="font-display text-sm font-bold sm:text-base">OoT Remake</span>
-          </div>
-          <span class="mt-1 text-xs text-slate-400">Máscaras retro y recursos</span>
-        </button>
-      </div>
-    </section>
+          <button data-game="ootr" class="game-tab flex flex-col items-start rounded-2xl border border-slate-700/80 bg-sheikah/70 p-3 text-left text-slate-300 transition hover:border-triforce/50">
+            <div class="flex w-full items-center justify-between gap-2">
+              <span class="font-display text-sm font-bold sm:text-base">OoT Remake</span>
+            </div>
+            <span class="mt-1 text-xs text-slate-400">Máscaras retro y recursos</span>
+          </button>
+        </div>
+      </section>
 
-    <!-- Search, Filters & View Toggle -->
-    <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
-      <div class="grid grid-cols-1 gap-3 md:grid-cols-12">
-        <div class="relative md:col-span-5">
-          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.3-4.3"></path>
-          </svg>
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="Buscar amiibo o drop (ej: Epona, Biggoron, paravela, Vah Ruta, máscara)..."
-            class="w-full rounded-xl border border-slate-700/80 bg-obsidian/80 py-2.5 pl-10 pr-9 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-zonai/70 focus:ring-2 focus:ring-zonai/20"
-          />
-          <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white" aria-label="Limpiar búsqueda">✕</button>
+      <!-- Search, Filters & View Toggle -->
+      <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="grid grid-cols-1 gap-3 md:grid-cols-12">
+          <div class="relative md:col-span-5">
+            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Buscar amiibo o drop (ej: Epona, Biggoron, paravela, Vah Ruta, máscara)..."
+              class="w-full rounded-xl border border-slate-700/80 bg-obsidian/80 py-2.5 pl-10 pr-9 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-zonai/70 focus:ring-2 focus:ring-zonai/20"
+            />
+            <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white" aria-label="Limpiar búsqueda">✕</button>
+          </div>
+
+          <div class="md:col-span-4">
+            <select
+              id="seriesFilter"
+              class="w-full rounded-xl border border-slate-700/80 bg-obsidian/80 px-3 py-2.5 text-sm text-slate-200 outline-none transition focus:border-zonai/70"
+            >
+              <option value="all">Todas las series de amiibo</option>
+              <option value="Tears of the Kingdom">Serie Tears of the Kingdom</option>
+              <option value="Breath of the Wild">Serie Breath of the Wild</option>
+              <option value="30° Aniversario">Serie 30° Aniversario / Clásicos</option>
+              <option value="Super Smash Bros.">Serie Super Smash Bros.</option>
+              <option value="Ocarina of Time 2026/2027">Serie Ocarina of Time (2026/2027)</option>
+              <option value="Otros Zelda">Otros Serie Zelda</option>
+              <option value="No Zelda">Otros amiibo (No Zelda)</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-3">
+            <select
+              id="typeFilter"
+              class="w-full rounded-xl border border-slate-700/80 bg-obsidian/80 px-3 py-2.5 text-sm text-slate-200 outline-none transition focus:border-zonai/70"
+            >
+              <option value="all">Todos los tipos de drop</option>
+              <option value="Armadura/Atuendo">Armadura / Atuendo</option>
+              <option value="Arma Exclusiva">Arma Exclusiva</option>
+              <option value="Montura/Compañero">Montura / Compañero</option>
+              <option value="Tela de Paravela">Tela de Paravela</option>
+              <option value="Máscara Retro">Máscara Retro (OoT Remake)</option>
+              <option value="Materiales/Consumibles">Materiales / Consumibles</option>
+            </select>
+          </div>
         </div>
 
-        <div class="md:col-span-4">
-          <select
-            id="seriesFilter"
-            class="w-full rounded-xl border border-slate-700/80 bg-obsidian/80 px-3 py-2.5 text-sm text-slate-200 outline-none transition focus:border-zonai/70"
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span id="resultsCount" class="rounded-lg bg-slate-800/80 px-2.5 py-1 font-medium text-slate-300">Mostrando 0 amiibos</span>
+            <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-700/70 bg-obsidian/60 px-2.5 py-1 text-slate-300 transition hover:border-triforce/50">
+              <input id="onlyFavoritesToggle" type="checkbox" class="h-3.5 w-3.5 accent-amber-400" />
+              <span>Solo favoritos</span>
+            </label>
+          </div>
+
+          <button
+            id="toggleTipsBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-sheikah-cyan/40 bg-sheikah-cyan/10 px-3 py-1.5 text-xs font-semibold text-sheikah-cyan transition hover:bg-sheikah-cyan/20"
           >
-            <option value="all">Todas las series de amiibo</option>
-            <option value="Tears of the Kingdom">Serie Tears of the Kingdom</option>
-            <option value="Breath of the Wild">Serie Breath of the Wild</option>
-            <option value="30° Aniversario">Serie 30° Aniversario / Clásicos</option>
-            <option value="Super Smash Bros.">Serie Super Smash Bros.</option>
-            <option value="Ocarina of Time 2026/2027">Serie Ocarina of Time (2026/2027)</option>
-            <option value="Otros Zelda">Otros Serie Zelda</option>
-            <option value="No Zelda">Otros amiibo (No Zelda)</option>
-          </select>
+            <span>💡</span> Consejos de Escaneo
+          </button>
         </div>
+      </section>
+    </div>
 
-        <div class="md:col-span-3">
-          <select
-            id="typeFilter"
-            class="w-full rounded-xl border border-slate-700/80 bg-obsidian/80 px-3 py-2.5 text-sm text-slate-200 outline-none transition focus:border-zonai/70"
-          >
-            <option value="all">Todos los tipos de drop</option>
-            <option value="Armadura/Atuendo">Armadura / Atuendo</option>
-            <option value="Arma Exclusiva">Arma Exclusiva</option>
-            <option value="Montura/Compañero">Montura / Compañero</option>
-            <option value="Tela de Paravela">Tela de Paravela</option>
-            <option value="Máscara Retro">Máscara Retro (OoT Remake)</option>
-            <option value="Materiales/Consumibles">Materiales / Consumibles</option>
-          </select>
-        </div>
+    <!-- Compact Active Status Bar -->
+    <section class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-800/80 bg-sheikah/50 px-4 py-2.5 text-xs">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-slate-400">Juego:</span>
+        <span id="activeGameBadge" class="rounded-lg border border-zonai/40 bg-zonai/10 px-2.5 py-0.5 font-semibold text-zonai">Todos</span>
+        <span id="compactResultsCount" class="text-slate-400">0 amiibos</span>
       </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-3">
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <span id="resultsCount" class="rounded-lg bg-slate-800/80 px-2.5 py-1 font-medium text-slate-300">Mostrando 0 amiibos</span>
-          <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-700/70 bg-obsidian/60 px-2.5 py-1 text-slate-300 transition hover:border-triforce/50">
-            <input id="onlyFavoritesToggle" type="checkbox" class="h-3.5 w-3.5 accent-amber-400" />
-            <span>Solo favoritos</span>
-          </label>
-        </div>
-
-        <button
-          id="toggleTipsBtn"
-          type="button"
-          class="inline-flex items-center gap-1.5 rounded-xl border border-sheikah-cyan/40 bg-sheikah-cyan/10 px-3 py-1.5 text-xs font-semibold text-sheikah-cyan transition hover:bg-sheikah-cyan/20"
-        >
-          <span>💡</span> Consejos de Escaneo
-        </button>
-      </div>
+      <button
+        id="quickFilterFavsBtn"
+        type="button"
+        class="rounded-lg border border-triforce/40 bg-triforce/10 px-2.5 py-1 font-semibold text-triforce transition hover:bg-triforce/20"
+      >
+        Ver favoritos
+      </button>
     </section>
 
     <!-- Collapsible Tips Panel -->
@@ -301,6 +346,22 @@
         ✕
       </button>
       <div id="modalContent" class="space-y-6"></div>
+    </div>
+  </div>
+
+  <!-- Favorites List Modal -->
+  <div id="favoritesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="favoritesModalTitle">
+    <div class="animate-modal glass-card relative max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-triforce/40 p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <h2 id="favoritesModalTitle" class="font-display text-lg font-bold text-triforce">Mis Amiibos Favoritos</h2>
+          <p id="favoritesModalSubtitle" class="text-xs text-slate-400">0 guardados en este dispositivo</p>
+        </div>
+        <button id="closeFavoritesModalBtn" type="button" class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 bg-obsidian/90 text-slate-300 transition hover:border-zonai hover:text-white" aria-label="Cerrar favoritos">
+          ✕
+        </button>
+      </div>
+      <div id="favoritesListContent" class="mt-4 space-y-2.5"></div>
     </div>
   </div>
 
@@ -1037,6 +1098,8 @@
     let state = {
       game: "all",
       modalGame: "all",
+      figureZoom: 1,
+      figureTilt: 0,
       search: "",
       series: "all",
       type: "all",
@@ -1046,6 +1109,43 @@
 
     // Caché en memoria con las URLs de fotos reales desde AmiiboAPI
     const realAmiiboImages = {};
+
+    // Códigos "head" oficiales (AmiiboAPI) para resolver la imagen exacta de cada figura sin depender de nombres en inglés
+    const AMIIBO_HEAD_CODES = {
+      "ssb-link": "01000000",
+      "ssb-toon-link": "01020000",
+      "ssb-young-link": "01000100",
+      "ssb-zelda": "01010000",
+      "ssb-sheik": "01030000",
+      "ssb-ganondorf": "01040000",
+      "30-link-8bit": "01000200",
+      "30-link-oot": "01000300",
+      "30-link-mm": "01000600",
+      "30-link-tp": "01000500",
+      "30-link-ss": "01000800",
+      "30-toon-link-ww": "01020100",
+      "30-toon-zelda-ww": "01010100",
+      "other-wolf-link": "01000400",
+      "other-links-awakening": "01000700",
+      "other-zelda-loftwing": "01010200",
+      "botw-link-archer": "01000900",
+      "botw-link-rider": "01000a00",
+      "botw-zelda": "01010300",
+      "botw-guardian": "01050000",
+      "botw-bokoblin": "01060000",
+      "botw-mipha": "01070000",
+      "botw-daruk": "01080000",
+      "botw-revali": "01090000",
+      "botw-urbosa": "010a0000",
+      "totk-link": "01000b00",
+      "totk-zelda": "01010400",
+      "totk-ganondorf": "01040100",
+      "totk-tulin": "01090100",
+      "totk-yunobo": "01080100",
+      "totk-sidon": "01070100",
+      "totk-riju": "010a0100",
+      "totk-mineru": "010b0000"
+    };
 
     const AMIIBO_API_MATCHERS = {
       "ssb-link": (a) => a.amiiboSeries.includes("Smash") && a.name === "Link",
@@ -1083,24 +1183,53 @@
       "totk-mineru": (a) => a.name.toLowerCase().includes("mineru")
     };
 
-    async function loadRealAmiiboImages() {
-      try {
-        const res = await fetch("https://www.amiiboapi.com/api/amiibo/");
-        if (!res.ok) return;
-        const data = await res.json();
-        const list = (data.amiibo || []).filter(
-          (a) => a.gameSeries === "The Legend of Zelda" || a.amiiboSeries === "Legend Of Zelda"
-        );
+    function buildAmiiboRawImageUrl(id) {
+      const head = AMIIBO_HEAD_CODES[id];
+      if (!head) return null;
+      // Formato estándar de imágenes de AmiiboAPI por head (sin tail)
+      return `https://raw.githubusercontent.com/N3evin/AmiiboAPI/master/images/icon_${head.slice(0, 2)}000000-${head}.png`;
+    }
 
-        for (const [id, matcher] of Object.entries(AMIIBO_API_MATCHERS)) {
-          const found = list.find(matcher);
-          if (found && found.image) {
-            realAmiiboImages[id] = found.image;
+    async function loadRealAmiiboImages() {
+      // 1. Asignar URLs directas por código head para carga inmediata sin esperar el JSON completo
+      for (const [id, head] of Object.entries(AMIIBO_HEAD_CODES)) {
+        realAmiiboImages[id] = `https://raw.githubusercontent.com/N3evin/AmiiboAPI/master/images/icon_${head.slice(0, 2)}000000-${head}.png`;
+      }
+      renderGrid();
+
+      // 2. Refinar con los URLs exactos devueltos por la API (incluye tail exacto de cada edición)
+      const endpoints = [
+        "https://www.amiiboapi.com/api/amiibo/?gameseries=0100",
+        "https://www.amiiboapi.com/api/amiibo/",
+        "https://api.allorigins.win/raw?url=" + encodeURIComponent("https://www.amiiboapi.com/api/amiibo/")
+      ];
+
+      for (const url of endpoints) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const list = (data.amiibo || []).filter(
+            (a) => a.gameSeries === "The Legend of Zelda" || a.amiiboSeries === "Legend Of Zelda"
+          );
+          if (!list.length) continue;
+
+          for (const [id, matcher] of Object.entries(AMIIBO_API_MATCHERS)) {
+            const found = list.find(matcher);
+            if (found && found.image) {
+              realAmiiboImages[id] = found.image;
+            }
           }
+          renderGrid();
+          const modal = document.getElementById("detailModal");
+          const activeId = modal?.dataset.activeId;
+          if (modal && !modal.classList.contains("hidden") && activeId) {
+            openModal(activeId, true);
+          }
+          break;
+        } catch (e) {
+          console.warn("Intento de carga de AmiiboAPI fallido:", url, e);
         }
-        renderGrid();
-      } catch (e) {
-        console.warn("No se pudieron cargar imágenes desde AmiiboAPI:", e);
       }
     }
 
@@ -1109,27 +1238,21 @@
         return realAmiiboImages[item.id];
       }
       const accent = item.accent || "#38bdf8";
-      const initials = item.name
-        .split("(")[0]
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map(w => w[0])
-        .join("")
-        .toUpperCase();
+      const shortLabel = item.name.split("(")[0].trim().slice(0, 14);
 
       const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 120 120">
+        <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 160 160">
           <defs>
             <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#0f172a"/>
               <stop offset="100%" stop-color="${accent}" stop-opacity="0.35"/>
             </linearGradient>
           </defs>
-          <rect width="120" height="120" rx="22" fill="url(#g)"/>
-          <circle cx="60" cy="52" r="30" fill="#070b14" fill-opacity="0.55" stroke="${accent}" stroke-width="2" stroke-opacity="0.65"/>
-          <text x="60" y="64" font-size="34" text-anchor="middle" dominant-baseline="middle">${item.icon}</text>
-          <text x="60" y="99" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="${accent}" text-anchor="middle" letter-spacing="1.5">${initials}</text>
+          <rect width="160" height="160" rx="24" fill="url(#g)"/>
+          <circle cx="80" cy="66" r="40" fill="#070b14" fill-opacity="0.6" stroke="${accent}" stroke-width="2.5" stroke-opacity="0.7"/>
+          <text x="80" y="79" font-size="44" text-anchor="middle" dominant-baseline="middle">${item.icon}</text>
+          <rect x="14" y="118" width="132" height="26" rx="10" fill="#070b14" fill-opacity="0.75"/>
+          <text x="80" y="135" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#f8fafc" text-anchor="middle">${shortLabel}</text>
         </svg>
       `.trim();
 
@@ -1196,7 +1319,19 @@
       const emptyState = document.getElementById("emptyState");
       const list = getFilteredAmiibos();
 
-      document.getElementById("resultsCount").textContent = `Mostrando ${list.length} amiibo${list.length === 1 ? "" : "s"}`;
+      const gameLabels = {
+        all: "Todos",
+        totk: "Tears of the Kingdom",
+        botw: "Breath of the Wild",
+        ootr: "OoT Remake"
+      };
+      const badge = document.getElementById("activeGameBadge");
+      if (badge) badge.textContent = gameLabels[state.game] || "Todos";
+
+      const countText = `Mostrando ${list.length} amiibo${list.length === 1 ? "" : "s"}`;
+      document.getElementById("resultsCount").textContent = countText;
+      const compactCount = document.getElementById("compactResultsCount");
+      if (compactCount) compactCount.textContent = `· ${list.length} resultados`;
 
       if (list.length === 0) {
         grid.innerHTML = "";
@@ -1227,9 +1362,13 @@
                     alt="${item.name}"
                     loading="lazy"
                     class="h-full w-full object-contain transition duration-300 group-hover:scale-110"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    data-fallback-id="${item.id}"
+                    onerror="const d=document.querySelector('[data-id=\\'${item.id}\\']'); if(this.dataset.retried!=='1' && '${buildAmiiboRawImageUrl(item.id) || ""}'){this.dataset.retried='1';this.src='${buildAmiiboRawImageUrl(item.id) || ""}';}else{this.style.display='none'; if(this.nextElementSibling)this.nextElementSibling.style.display='flex';}"
                   />
-                  <div class="hidden h-full w-full items-center justify-center text-2xl">${item.icon}</div>
+                  <div class="hidden h-full w-full flex-col items-center justify-center text-center leading-none">
+                    <span class="text-xl">${item.icon}</span>
+                    <span class="mt-0.5 text-[8px] font-bold text-slate-300 truncate max-w-[48px]">${item.name.split(" ")[0]}</span>
+                  </div>
                 </div>
                 <div class="min-w-0">
                   <h3 class="truncate font-semibold text-slate-100 group-hover:text-zonai transition" title="${item.name}">
@@ -1264,9 +1403,20 @@
 
             <div class="mt-4 flex items-center justify-between border-t border-slate-800/70 pt-3 text-[11px]">
               <span class="font-medium text-slate-400 group-hover:text-zonai transition">Ver detalle →</span>
-              <span class="rounded-md bg-slate-800/80 px-2 py-0.5 text-slate-300">
-                ${state.game === "totk" ? "TotK" : state.game === "botw" ? "BotW" : state.game === "ootr" ? "OoT-R" : "3 juegos"}
-              </span>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  data-action="preview"
+                  data-id="${item.id}"
+                  class="rounded-md border border-zonai/40 bg-zonai/10 px-2 py-0.5 font-semibold text-zonai transition hover:bg-zonai/20"
+                  title="Abrir visor embebido de la figura"
+                >
+                  Ver figura
+                </button>
+                <span class="rounded-md bg-slate-800/80 px-2 py-0.5 text-slate-300">
+                  ${state.game === "totk" ? "TotK" : state.game === "botw" ? "BotW" : state.game === "ootr" ? "OoT-R" : "3 juegos"}
+                </span>
+              </div>
             </div>
           </article>
         `;
@@ -1279,11 +1429,14 @@
 
       if (!keepTab) {
         state.modalGame = state.game;
+        state.figureZoom = 1;
+        state.figureTilt = 0;
       }
 
       const isFav = state.favorites.has(item.id);
       const modalContent = document.getElementById("modalContent");
-      const thumbUrl = getAmiiboThumb(item, 240);
+      const thumbUrl = getAmiiboThumb(item, 360);
+      const hasRealPhoto = Boolean(realAmiiboImages[item.id]);
       const showTotk = state.modalGame === "all" || state.modalGame === "totk";
       const showBotw = state.modalGame === "all" || state.modalGame === "botw";
       const showOotr = state.modalGame === "all" || state.modalGame === "ootr";
@@ -1291,27 +1444,13 @@
 
       modalContent.innerHTML = `
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pr-10">
-          <div class="flex items-center gap-4">
-            <div
-              class="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-2xl border bg-obsidian shadow-lg p-1"
-              style="border-color: ${item.accent}88;"
-            >
-              <img
-                src="${thumbUrl}"
-                alt="${item.name}"
-                class="h-full w-full object-contain"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div class="hidden h-full w-full items-center justify-center text-4xl">${item.icon}</div>
-            </div>
-            <div>
-              <span class="inline-block rounded-full border border-slate-700 bg-obsidian/80 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
-                ${item.series}
-              </span>
-              <h2 id="modalTitle" class="mt-1 font-display text-xl font-bold text-triforce sm:text-2xl">
-                ${item.name}
-              </h2>
-            </div>
+          <div>
+            <span class="inline-block rounded-full border border-slate-700 bg-obsidian/80 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
+              ${item.series}
+            </span>
+            <h2 id="modalTitle" class="mt-1 font-display text-xl font-bold text-triforce sm:text-2xl">
+              ${item.name}
+            </h2>
           </div>
 
           <button
@@ -1326,6 +1465,40 @@
           >
             ${isFav ? "★ En favoritos" : "☆ Marcar favorito"}
           </button>
+        </div>
+
+        <!-- Visor embebido del modelo real del amiibo -->
+        <div class="figure-stage rounded-2xl border border-slate-700/80 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800/80">
+            <div class="flex items-center gap-2 text-xs">
+              <span class="inline-block h-2 w-2 rounded-full ${hasRealPhoto ? "bg-zonai" : "bg-triforce"}"></span>
+              <span class="font-semibold text-slate-200">Visor de figura amiibo</span>
+              <span class="text-slate-400">(${hasRealPhoto ? "Foto oficial cargada" : "Respaldo local"})</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs">
+              <button type="button" data-fig-action="tilt-left" data-id="${item.id}" class="rounded-lg border border-slate-700 bg-obsidian/80 px-2.5 py-1 text-slate-200 hover:border-zonai/60" title="Girar izquierda">↶</button>
+              <button type="button" data-fig-action="tilt-right" data-id="${item.id}" class="rounded-lg border border-slate-700 bg-obsidian/80 px-2.5 py-1 text-slate-200 hover:border-zonai/60" title="Girar derecha">↷</button>
+              <button type="button" data-fig-action="zoom-out" data-id="${item.id}" class="rounded-lg border border-slate-700 bg-obsidian/80 px-2.5 py-1 text-slate-200 hover:border-zonai/60" title="Alejar">−</button>
+              <button type="button" data-fig-action="zoom-in" data-id="${item.id}" class="rounded-lg border border-slate-700 bg-obsidian/80 px-2.5 py-1 text-slate-200 hover:border-zonai/60" title="Acercar">+</button>
+              <button type="button" data-fig-action="reset" data-id="${item.id}" class="rounded-lg border border-slate-700 bg-obsidian/80 px-2.5 py-1 text-slate-300 hover:border-triforce/60">Reset</button>
+            </div>
+          </div>
+
+          <div class="relative mt-4 flex h-56 sm:h-64 items-center justify-center overflow-hidden">
+            <img
+              src="${thumbUrl}"
+              alt="Figura amiibo ${item.name}"
+              class="relative z-10 max-h-48 sm:max-h-56 w-auto object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,0.75)] transition-transform duration-200"
+              style="transform: scale(${state.figureZoom}) rotate(${state.figureTilt}deg);"
+              onerror="if(this.dataset.retried!=='1' && '${buildAmiiboRawImageUrl(item.id) || ""}'){this.dataset.retried='1';this.src='${buildAmiiboRawImageUrl(item.id) || ""}';}else{this.style.display='none'; if(this.nextElementSibling)this.nextElementSibling.style.display='flex';}"
+            />
+            <div class="hidden relative z-10 h-44 w-56 flex-col items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-obsidian/85 p-4 text-center">
+              <span class="text-5xl">${item.icon}</span>
+              <span class="text-xs font-semibold text-slate-200">${item.name}</span>
+              <span class="text-[11px] text-slate-400">Imagen oficial no disponible sin conexión</span>
+            </div>
+            <div class="figure-pedestal pointer-events-none absolute bottom-2 h-10 w-48 rounded-full blur-sm"></div>
+          </div>
         </div>
 
         <div class="flex flex-wrap gap-1.5">
@@ -1398,6 +1571,7 @@
       `;
 
       const modal = document.getElementById("detailModal");
+      modal.dataset.activeId = item.id;
       modal.classList.remove("hidden");
       modal.classList.add("flex");
       document.body.style.overflow = "hidden";
@@ -1405,10 +1579,108 @@
 
     function closeModal() {
       const modal = document.getElementById("detailModal");
+      delete modal.dataset.activeId;
       modal.classList.add("hidden");
       modal.classList.remove("flex");
       document.body.style.overflow = "";
     }
+
+    function renderFavoritesModal() {
+      const container = document.getElementById("favoritesListContent");
+      const subtitle = document.getElementById("favoritesModalSubtitle");
+      const favItems = AMIIBO_DATA.filter(item => state.favorites.has(item.id));
+
+      subtitle.textContent = `${favItems.length} guardado${favItems.length === 1 ? "" : "s"} en este dispositivo`;
+
+      if (favItems.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-xl border border-slate-800 bg-obsidian/70 p-6 text-center text-sm text-slate-400">
+            Aún no tienes amiibos en favoritos. Pulsa la estrella <span class="text-triforce">☆</span> en cualquier tarjeta para guardarlos aquí.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = favItems.map(item => `
+        <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-obsidian/75 p-3">
+          <button type="button" data-fav-open="${item.id}" class="flex min-w-0 flex-1 items-center gap-3 text-left">
+            <img
+              src="${getAmiiboThumb(item, 80)}"
+              alt="${item.name}"
+              class="h-11 w-11 shrink-0 rounded-lg border border-slate-700 bg-sheikah object-contain p-0.5"
+            />
+            <div class="min-w-0">
+              <p class="truncate text-sm font-semibold text-slate-100">${item.name}</p>
+              <p class="truncate text-[11px] text-slate-400">${item.series}</p>
+            </div>
+          </button>
+          <button
+            type="button"
+            data-fav-remove="${item.id}"
+            class="shrink-0 rounded-lg border border-slate-700 bg-sheikah px-2.5 py-1.5 text-xs font-semibold text-triforce transition hover:border-rose-500/60 hover:text-rose-400"
+            title="Quitar de favoritos"
+          >
+            ★ Quitar
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function openFavoritesModal() {
+      renderFavoritesModal();
+      const modal = document.getElementById("favoritesModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeFavoritesModal() {
+      const modal = document.getElementById("favoritesModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    // Colapsar / expandir selector de juegos y filtros
+    const toggleControlsBtn = document.getElementById("toggleControlsBtn");
+    const collapsibleControls = document.getElementById("collapsibleControls");
+    toggleControlsBtn.addEventListener("click", () => {
+      const isHidden = collapsibleControls.classList.toggle("hidden");
+      const expanded = !isHidden;
+      toggleControlsBtn.setAttribute("aria-expanded", String(expanded));
+      document.getElementById("toggleControlsLabel").textContent = expanded ? "Ocultar filtros y juegos" : "Mostrar filtros y juegos";
+      document.getElementById("toggleControlsIcon").textContent = expanded ? "▴" : "▾";
+    });
+
+    // Favoritos en header y barra compacta
+    document.getElementById("favoritesBtn").addEventListener("click", openFavoritesModal);
+    document.getElementById("closeFavoritesModalBtn").addEventListener("click", closeFavoritesModal);
+    document.getElementById("favoritesModal").addEventListener("click", e => {
+      if (e.target.id === "favoritesModal") {
+        closeFavoritesModal();
+        return;
+      }
+      const removeBtn = e.target.closest("button[data-fav-remove]");
+      if (removeBtn) {
+        const id = removeBtn.dataset.favRemove;
+        state.favorites.delete(id);
+        saveState();
+        renderGrid();
+        renderFavoritesModal();
+        showToast("Quitado de favoritos");
+        return;
+      }
+      const openBtn = e.target.closest("button[data-fav-open]");
+      if (openBtn) {
+        const id = openBtn.dataset.favOpen;
+        closeFavoritesModal();
+        openModal(id);
+      }
+    });
+
+    document.getElementById("quickFilterFavsBtn").addEventListener("click", () => {
+      openFavoritesModal();
+    });
 
     document.querySelectorAll(".game-tab").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1478,9 +1750,11 @@
         if (actionBtn.dataset.action === "favorite") {
           state.favorites.has(id) ? state.favorites.delete(id) : state.favorites.add(id);
           showToast(state.favorites.has(id) ? "Añadido a favoritos" : "Quitado de favoritos");
+          saveState();
+          renderGrid();
+        } else if (actionBtn.dataset.action === "preview") {
+          openModal(id);
         }
-        saveState();
-        renderGrid();
         return;
       }
 
@@ -1491,6 +1765,22 @@
     document.getElementById("closeModalBtn").addEventListener("click", closeModal);
     document.getElementById("detailModal").addEventListener("click", e => {
       if (e.target.id === "detailModal") closeModal();
+
+      const figBtn = e.target.closest("button[data-fig-action]");
+      if (figBtn) {
+        const action = figBtn.dataset.figAction;
+        if (action === "zoom-in") state.figureZoom = Math.min(1.6, +(state.figureZoom + 0.15).toFixed(2));
+        if (action === "zoom-out") state.figureZoom = Math.max(0.7, +(state.figureZoom - 0.15).toFixed(2));
+        if (action === "tilt-left") state.figureTilt = (state.figureTilt - 12) % 360;
+        if (action === "tilt-right") state.figureTilt = (state.figureTilt + 12) % 360;
+        if (action === "reset") {
+          state.figureZoom = 1;
+          state.figureTilt = 0;
+        }
+        openModal(figBtn.dataset.id, true);
+        return;
+      }
+
       const tabBtn = e.target.closest("button[data-modal-tab]");
       if (tabBtn) {
         state.modalGame = tabBtn.dataset.modalTab;
@@ -1510,7 +1800,10 @@
     });
 
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeModal();
+      if (e.key === "Escape") {
+        closeModal();
+        closeFavoritesModal();
+      }
     });
 
     // Registrar Service Worker para que Android permita "Instalar aplicación"
