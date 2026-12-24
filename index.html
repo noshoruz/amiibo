@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Guía Interactiva Amiibo — The Legend of Zelda (Switch 1 & 2)</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,7 +64,6 @@
     .badge-glow {
       box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
     }
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #070b14; }
     ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
@@ -93,10 +97,8 @@
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-obsidian/85 backdrop-blur-md">
     <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
       <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <!-- Brand -->
         <div class="flex items-center gap-3">
           <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-triforce/40 bg-gradient-to-br from-triforce/20 to-zonai/10 shadow-gold">
-            <!-- Triforce SVG -->
             <svg viewBox="0 0 64 56" class="h-7 w-7 fill-triforce" aria-hidden="true">
               <polygon points="32,2 47,28 17,28"></polygon>
               <polygon points="16,30 31,54 1,54"></polygon>
@@ -113,7 +115,6 @@
           </div>
         </div>
 
-        <!-- Progress Counters -->
         <div class="flex flex-wrap items-center gap-2 sm:gap-3">
           <div class="flex items-center gap-2 rounded-xl border border-slate-700/70 bg-sheikah/80 px-3 py-1.5">
             <span class="text-xs text-slate-400">Favoritos</span>
@@ -169,7 +170,6 @@
     <!-- Search, Filters & View Toggle -->
     <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="grid grid-cols-1 gap-3 md:grid-cols-12">
-        <!-- Search -->
         <div class="relative md:col-span-5">
           <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"></circle>
@@ -184,7 +184,6 @@
           <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white" aria-label="Limpiar búsqueda">✕</button>
         </div>
 
-        <!-- Series Filter -->
         <div class="md:col-span-4">
           <select
             id="seriesFilter"
@@ -201,7 +200,6 @@
           </select>
         </div>
 
-        <!-- Reward Type Filter -->
         <div class="md:col-span-3">
           <select
             id="typeFilter"
@@ -218,7 +216,6 @@
         </div>
       </div>
 
-      <!-- Secondary Filters & Tips Button -->
       <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-3">
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <span id="resultsCount" class="rounded-lg bg-slate-800/80 px-2.5 py-1 font-medium text-slate-300">Mostrando 0 amiibos</span>
@@ -245,7 +242,6 @@
         <button id="closeTipsBtn" type="button" class="text-sm text-slate-400 hover:text-white">Cerrar ✕</button>
       </div>
       <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <!-- TotK -->
         <div class="rounded-xl border border-zonai/25 bg-obsidian/60 p-4 space-y-2">
           <div class="flex items-center justify-between">
             <h3 class="font-semibold text-zonai">Tears of the Kingdom</h3>
@@ -258,7 +254,6 @@
             <li>• <strong>Epona:</strong> Aparece en la superficie (no en islas celestes ni subsuelo). Regístrala en un rancho para conservarla.</li>
           </ul>
         </div>
-        <!-- BotW -->
         <div class="rounded-xl border border-sheikah-cyan/25 bg-obsidian/60 p-4 space-y-2">
           <div class="flex items-center justify-between">
             <h3 class="font-semibold text-sheikah-cyan">Breath of the Wild</h3>
@@ -273,7 +268,6 @@
             <li>• <strong>Link Lobo:</strong> Invócalo para que te ayude a cazar y luchar; sus corazones se guardan en la figura (desde Twilight Princess HD).</li>
           </ul>
         </div>
-        <!-- OoT Remake -->
         <div class="rounded-xl border border-triforce/25 bg-obsidian/60 p-4 space-y-2">
           <div class="flex items-center justify-between">
             <h3 class="font-semibold text-triforce">Ocarina of Time Remake</h3>
@@ -290,11 +284,8 @@
 
     <!-- Cards Grid -->
     <section aria-label="Lista de amiibos">
-      <div id="amiiboGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        <!-- Injected by JS -->
-      </div>
+      <div id="amiiboGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
 
-      <!-- Empty State -->
       <div id="emptyState" class="hidden glass-card rounded-2xl p-12 text-center">
         <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full border border-slate-700 bg-obsidian text-2xl">🔍</div>
         <h3 class="font-display text-lg font-bold text-slate-200">No se encontraron amiibos</h3>
@@ -306,7 +297,6 @@
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="mt-10 border-t border-slate-800/70 bg-obsidian/70 py-6 text-center text-xs text-slate-500">
     <p>Códice Amiibo de Hyrule — Progreso guardado automáticamente en tu navegador (<span class="text-slate-400">localStorage</span>).</p>
   </footer>
@@ -314,28 +304,19 @@
   <!-- Detail Modal -->
   <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="animate-modal glass-card relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-triforce/30 p-5 sm:p-7 shadow-2xl">
-      <!-- Close -->
       <button id="closeModalBtn" type="button" class="sticky float-right top-0 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 bg-obsidian/90 text-slate-300 transition hover:border-zonai hover:text-white" aria-label="Cerrar detalle">
         ✕
       </button>
-
-      <div id="modalContent" class="space-y-6">
-        <!-- Injected by JS -->
-      </div>
+      <div id="modalContent" class="space-y-6"></div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-zonai/40 bg-sheikah px-4 py-2.5 text-sm font-medium text-white opacity-0 shadow-glow transition-all duration-300">
     Guardado
   </div>
 
   <script>
-    // =========================================================
-    // 1. DATASET COMPLETO DE AMIIBOS Y DROPS
-    // =========================================================
     const AMIIBO_DATA = [
-      // --- Serie Super Smash Bros. ---
       {
         id: "ssb-link",
         name: "Link (Super Smash Bros.)",
@@ -456,8 +437,6 @@
           note: "Útil para rellenar explosivos antes de jefes."
         }
       },
-
-      // --- Serie 30° Aniversario / Clásicos ---
       {
         id: "30-link-8bit",
         name: "Link 8-Bit (The Legend of Zelda)",
@@ -598,8 +577,6 @@
           note: "Apoyo diario de magia y salud."
         }
       },
-
-      // --- Otros Serie Zelda ---
       {
         id: "other-wolf-link",
         name: "Link Lobo (Wolf Link)",
@@ -660,8 +637,6 @@
           note: "Consumibles diarios."
         }
       },
-
-      // --- Serie Breath of the Wild ---
       {
         id: "botw-link-archer",
         name: "Link Arquero",
@@ -842,8 +817,6 @@
           note: "Consumibles diarios."
         }
       },
-
-      // --- Serie Tears of the Kingdom ---
       {
         id: "totk-link",
         name: "Link (Tears of the Kingdom)",
@@ -1004,8 +977,6 @@
           note: "Consumibles diarios."
         }
       },
-
-      // --- Serie Ocarina of Time Remake (2026/2027 - Switch 2) ---
       {
         id: "ootr-young-link",
         name: "Young Link (OoT Remake 2026/2027)",
@@ -1046,8 +1017,6 @@
           note: "Edición especial lanzada para Ocarina of Time Remake en Switch 2. Activa amiibo en Opciones → Menú de ítems → ZR."
         }
       },
-
-      // --- Otros amiibo (No Zelda) ---
       {
         id: "non-zelda-any",
         name: "Cualquier otro amiibo (No Zelda)",
@@ -1070,13 +1039,10 @@
       }
     ];
 
-    // =========================================================
-    // 2. ESTADO Y PERSISTENCIA (localStorage)
-    // =========================================================
     const STORAGE_KEY_FAVORITES = "zelda_amiibo_favorites_v1";
 
     let state = {
-      game: "all", // all | totk | botw | ootr
+      game: "all",
       search: "",
       series: "all",
       type: "all",
@@ -1108,9 +1074,6 @@
       document.getElementById("favoriteBar").style.width = `${Math.round((favCount / total) * 100)}%`;
     }
 
-    // =========================================================
-    // 3. FILTRADO Y RENDERIZADO
-    // =========================================================
     function getFilteredAmiibos() {
       const q = state.search.trim().toLowerCase();
       return AMIIBO_DATA.filter(item => {
@@ -1120,15 +1083,10 @@
 
         if (q) {
           const haystack = [
-            item.name,
-            item.series,
-            ...item.types,
-            ...item.totk.drops,
-            item.totk.note,
-            ...item.botw.drops,
-            item.botw.note,
-            ...item.ootr.drops,
-            item.ootr.note
+            item.name, item.series, ...item.types,
+            ...item.totk.drops, item.totk.note,
+            ...item.botw.drops, item.botw.note,
+            ...item.ootr.drops, item.ootr.note
           ].join(" ").toLowerCase();
           if (!haystack.includes(q)) return false;
         }
@@ -1171,7 +1129,6 @@
             style="animation-delay: ${Math.min(idx * 25, 220)}ms"
             data-id="${item.id}"
           >
-            <!-- Top Row -->
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <div
@@ -1189,7 +1146,6 @@
               </div>
             </div>
 
-            <!-- Type Badges -->
             <div class="mt-3 flex flex-wrap gap-1.5">
               ${item.types.map(t => `
                 <span class="rounded-md bg-slate-800/85 px-2 py-0.5 text-[10px] font-medium text-slate-300 border border-slate-700/60">
@@ -1198,28 +1154,23 @@
               `).join("")}
             </div>
 
-            <!-- Drops Preview -->
             <div class="mt-3 flex-1 rounded-xl border border-slate-800/80 bg-obsidian/60 p-3 space-y-1.5 text-xs text-slate-300">
               ${drops.map(d => `<p class="leading-snug">• ${d}</p>`).join("")}
             </div>
 
-            <!-- Actions Row -->
             <div class="mt-3.5 flex items-center justify-between gap-2 pt-2 border-t border-slate-800/70">
-              <div class="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  data-action="favorite"
-                  data-id="${item.id}"
-                  class="rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition active:scale-95 ${
-                    isFav
-                      ? "border-triforce/70 bg-triforce/20 text-triforce"
-                      : "border-slate-700 bg-slate-800/60 text-slate-400 hover:border-slate-500 hover:text-slate-200"
-                  }"
-                >
-                  ${isFav ? "★ Favorito" : "☆ Favorito"}
-                </button>
-              </div>
-
+              <button
+                type="button"
+                data-action="favorite"
+                data-id="${item.id}"
+                class="rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition active:scale-95 ${
+                  isFav
+                    ? "border-triforce/70 bg-triforce/20 text-triforce"
+                    : "border-slate-700 bg-slate-800/60 text-slate-400 hover:border-slate-500 hover:text-slate-200"
+                }"
+              >
+                ${isFav ? "★ Favorito" : "☆ Favorito"}
+              </button>
               <span class="text-[11px] font-medium text-sheikah-cyan opacity-80 group-hover:opacity-100 transition">
                 Ver detalle →
               </span>
@@ -1229,9 +1180,6 @@
       }).join("");
     }
 
-    // =========================================================
-    // 4. MODAL COMPARATIVO
-    // =========================================================
     function openModal(id) {
       const item = AMIIBO_DATA.find(a => a.id === id);
       if (!item) return;
@@ -1258,29 +1206,25 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-2">
-            <button
-              type="button"
-              data-modal-action="favorite"
-              data-id="${item.id}"
-              class="rounded-xl border px-3 py-2 text-xs font-semibold transition ${
-                isFav
-                  ? "border-triforce bg-triforce/20 text-triforce"
-                  : "border-slate-700 bg-obsidian/80 text-slate-300 hover:border-triforce/60"
-              }"
-            >
-              ${isFav ? "★ En favoritos" : "☆ Marcar favorito"}
-            </button>
-          </div>
+          <button
+            type="button"
+            data-modal-action="favorite"
+            data-id="${item.id}"
+            class="rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+              isFav
+                ? "border-triforce bg-triforce/20 text-triforce"
+                : "border-slate-700 bg-obsidian/80 text-slate-300 hover:border-triforce/60"
+            }"
+          >
+            ${isFav ? "★ En favoritos" : "☆ Marcar favorito"}
+          </button>
         </div>
 
         <div class="flex flex-wrap gap-1.5">
           ${item.types.map(t => `<span class="rounded-lg border border-slate-700/80 bg-sheikah px-2.5 py-1 text-xs text-slate-200">${t}</span>`).join("")}
         </div>
 
-        <!-- Comparativa lado a lado -->
         <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <!-- TotK -->
           <div class="rounded-2xl border border-zonai/30 bg-obsidian/70 p-4 space-y-3">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
               <h3 class="font-display text-sm font-bold text-zonai">Tears of the Kingdom</h3>
@@ -1294,7 +1238,6 @@
             </div>
           </div>
 
-          <!-- BotW -->
           <div class="rounded-2xl border border-sheikah-cyan/30 bg-obsidian/70 p-4 space-y-3">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
               <h3 class="font-display text-sm font-bold text-sheikah-cyan">Breath of the Wild</h3>
@@ -1308,7 +1251,6 @@
             </div>
           </div>
 
-          <!-- OoT Remake -->
           <div class="rounded-2xl border border-triforce/30 bg-obsidian/70 p-4 space-y-3">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
               <h3 class="font-display text-sm font-bold text-triforce">OoT Remake</h3>
@@ -1337,9 +1279,6 @@
       document.body.style.overflow = "";
     }
 
-    // =========================================================
-    // 5. EVENTOS
-    // =========================================================
     document.querySelectorAll(".game-tab").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".game-tab").forEach(b => b.classList.remove("tab-active"));
@@ -1392,7 +1331,6 @@
       renderGrid();
     });
 
-    // Tips panel
     const tipsPanel = document.getElementById("tipsPanel");
     document.getElementById("toggleTipsBtn").addEventListener("click", () => {
       tipsPanel.classList.toggle("hidden");
@@ -1401,14 +1339,12 @@
       tipsPanel.classList.add("hidden");
     });
 
-    // Card clicks & quick toggle buttons
     document.getElementById("amiiboGrid").addEventListener("click", e => {
       const actionBtn = e.target.closest("button[data-action]");
       if (actionBtn) {
         e.stopPropagation();
         const id = actionBtn.dataset.id;
-        const action = actionBtn.dataset.action;
-        if (action === "favorite") {
+        if (actionBtn.dataset.action === "favorite") {
           state.favorites.has(id) ? state.favorites.delete(id) : state.favorites.add(id);
           showToast(state.favorites.has(id) ? "Añadido a favoritos" : "Quitado de favoritos");
         }
@@ -1421,15 +1357,13 @@
       if (card) openModal(card.dataset.id);
     });
 
-    // Modal events
     document.getElementById("closeModalBtn").addEventListener("click", closeModal);
     document.getElementById("detailModal").addEventListener("click", e => {
       if (e.target.id === "detailModal") closeModal();
       const btn = e.target.closest("button[data-modal-action]");
       if (btn) {
         const id = btn.dataset.id;
-        const action = btn.dataset.modalAction;
-        if (action === "favorite") {
+        if (btn.dataset.modalAction === "favorite") {
           state.favorites.has(id) ? state.favorites.delete(id) : state.favorites.add(id);
         }
         saveState();
@@ -1442,7 +1376,13 @@
       if (e.key === "Escape") closeModal();
     });
 
-    // Init
+    // Registrar Service Worker para que Android permita "Instalar aplicación"
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
     updateCounters();
     renderGrid();
   </script>
