@@ -1,4 +1,4 @@
-const CACHE_NAME = 'codice-amiibo-v1';
+const CACHE_NAME = 'codice-amiibo-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -23,8 +23,17 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+// Estrategia Network First: siempre intenta traer la versión más nueva primero
 self.addEventListener('fetch', (event) => {
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.status === 200 && event.request.method === 'GET') {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
