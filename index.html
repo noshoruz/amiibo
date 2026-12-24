@@ -343,6 +343,17 @@
     </div>
   </div>
 
+  <!-- Image Lightbox Modal -->
+  <div id="imageLightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/90 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <div class="animate-modal relative flex max-h-[90vh] max-w-lg flex-col items-center gap-3 rounded-3xl border border-triforce/35 bg-obsidian/90 p-4 shadow-2xl">
+      <button id="closeLightboxBtn" type="button" class="absolute -right-3 -top-3 flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 bg-obsidian text-slate-200 transition hover:border-zonai hover:text-white" aria-label="Cerrar imagen ampliada">
+        ✕
+      </button>
+      <img id="lightboxImg" src="" alt="" class="max-h-[72vh] w-auto rounded-2xl object-contain" />
+      <p id="lightboxCaption" class="text-center font-display text-sm font-bold text-triforce"></p>
+    </div>
+  </div>
+
   <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-zonai/40 bg-sheikah px-4 py-2.5 text-sm font-medium text-white opacity-0 shadow-glow transition-all duration-300">
     Guardado
   </div>
@@ -1016,6 +1027,7 @@
       const thumbUrl = getAmiiboThumb(item, size);
       const localUrl = LOCAL_AMIIBO_IMAGES[item.id];
       const src = localUrl || thumbUrl;
+      const shapeClass = localUrl ? "object-cover rounded-lg" : "object-contain rounded-lg";
       const fallbackAttr = localUrl
         ? ` onerror="this.onerror=null;this.src='${thumbUrl}';"`
         : "";
@@ -1024,7 +1036,7 @@
           src="${src}"
           alt="${item.name}"
           loading="lazy"
-          class="${imgClass}"${fallbackAttr}
+          class="${imgClass.replace("object-contain", "").trim()} ${shapeClass}"${fallbackAttr}
         />
       `;
     }
@@ -1163,9 +1175,18 @@
       document.getElementById("modalContent").innerHTML = `
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pr-10">
           <div class="flex items-center gap-3.5 min-w-0">
-            <div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border bg-obsidian p-1" style="border-color: ${item.accent}66;">
-              ${createAmiiboImgHtml(item, 160, "h-full w-full object-contain", "text-2xl")}
-            </div>
+            <button
+              type="button"
+              data-modal-action="zoom"
+              data-id="${item.id}"
+              class="group relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border bg-obsidian p-0.5 transition hover:border-zonai hover:scale-105 cursor-zoom-in"
+              style="border-color: ${item.accent}66;"
+              title="Ver imagen en grande"
+              aria-label="Ver imagen en grande de ${item.name}"
+            >
+              ${createAmiiboImgHtml(item, 160, "h-full w-full rounded-xl", "text-2xl")}
+              <span class="pointer-events-none absolute inset-0 flex items-end justify-end rounded-2xl bg-black/0 p-1 text-[10px] opacity-0 transition group-hover:bg-black/25 group-hover:opacity-100">🔍</span>
+            </button>
             <div class="min-w-0">
               <span class="inline-block rounded-full border border-slate-700 bg-obsidian/80 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">${item.series}</span>
               <h2 id="modalTitle" class="mt-1 truncate font-display text-xl font-bold text-triforce sm:text-2xl">${item.name}</h2>
@@ -1244,10 +1265,35 @@
       document.body.style.overflow = "";
     }
 
-    document.getElementById("toggleControlsBtn").addEventListener("click", () => {
-      const panel = document.getElementById("collapsibleControls");
-      const expanded = panel.classList.toggle("hidden") === false;
-      document.getElementById("toggleControlsBtn").setAttribute("aria-expanded", String(expanded));
+    function openImageLightbox(id) {
+      const item = AMIIBO_DATA.find(a => a.id === id);
+      if (!item) return;
+      const src = LOCAL_AMIIBO_IMAGES[item.id] || getAmiiboThumb(item, 400);
+      const img = document.getElementById("lightboxImg");
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = getAmiiboThumb(item, 400);
+      };
+      img.src = src;
+      img.alt = item.name;
+      document.getElementById("lightboxCaption").textContent = item.name;
+      const box = document.getElementById("imageLightbox");
+      box.classList.remove("hidden");
+      box.classList.add("flex");
+    }
+
+    function closeImageLightbox() {
+      const box = document.getElementById("imageLightbox");
+      box.classList.add("hidden");
+      box.classList.remove("flex");
+    }
+
+    const toggleControlsBtn = document.getElementById("toggleControlsBtn");
+    const collapsibleControls = document.getElementById("collapsibleControls");
+    toggleControlsBtn.addEventListener("click", () => {
+      const isHidden = collapsibleControls.classList.toggle("hidden");
+      const expanded = !isHidden;
+      toggleControlsBtn.setAttribute("aria-expanded", String(expanded));
       document.getElementById("toggleControlsLabel").textContent = expanded ? "Ocultar filtros y juegos" : "Mostrar filtros y juegos";
       document.getElementById("toggleControlsIcon").textContent = expanded ? "▴" : "▾";
     });
@@ -1256,10 +1302,14 @@
     document.getElementById("quickFilterFavsBtn").addEventListener("click", openFavoritesModal);
     document.getElementById("closeFavoritesModalBtn").addEventListener("click", closeFavoritesModal);
     document.getElementById("favoritesModal").addEventListener("click", e => {
-      if (e.target.id === "favoritesModal") return closeFavoritesModal();
-      const rem = e.target.closest("button[data-fav-remove]");
-      if (rem) {
-        state.favorites.delete(rem.dataset.favRemove);
+      if (e.target.id === "favoritesModal") {
+        closeFavoritesModal();
+        return;
+      }
+      const removeBtn = e.target.closest("button[data-fav-remove]");
+      if (removeBtn) {
+        const id = removeBtn.dataset.favRemove;
+        state.favorites.delete(id);
         saveState();
         renderGrid();
         renderFavoritesModal();
@@ -1328,6 +1378,8 @@
       if (e.target.id === "detailModal") return closeModal();
       const tabBtn = e.target.closest("button[data-modal-tab]");
       if (tabBtn) { state.modalGame = tabBtn.dataset.modalTab; openModal(tabBtn.dataset.id, true); return; }
+      const zoomBtn = e.target.closest("button[data-modal-action='zoom']");
+      if (zoomBtn) { openImageLightbox(zoomBtn.dataset.id); return; }
       const favBtn = e.target.closest("button[data-modal-action='favorite']");
       if (favBtn) {
         const id = favBtn.dataset.id;
@@ -1338,8 +1390,21 @@
       }
     });
 
+    document.getElementById("closeLightboxBtn").addEventListener("click", closeImageLightbox);
+    document.getElementById("imageLightbox").addEventListener("click", e => {
+      if (e.target.id === "imageLightbox") closeImageLightbox();
+    });
+
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") { closeModal(); closeFavoritesModal(); }
+      if (e.key === "Escape") {
+        const box = document.getElementById("imageLightbox");
+        if (box && !box.classList.contains("hidden")) {
+          closeImageLightbox();
+          return;
+        }
+        closeModal();
+        closeFavoritesModal();
+      }
     });
 
     if ("serviceWorker" in navigator) {
