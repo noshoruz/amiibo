@@ -820,117 +820,6 @@
       }
     ];
 
-    const AMIIBO_HEAD_CODES = {
-      "ssb-link": "01000000",
-      "ssb-toon-link": "01020000",
-      "ssb-young-link": "01000100",
-      "ssb-zelda": "01010000",
-      "ssb-sheik": "01030000",
-      "ssb-ganondorf": "01040000",
-      "30-link-8bit": "01000200",
-      "30-link-oot": "01000300",
-      "30-link-mm": "01000600",
-      "30-link-tp": "01000500",
-      "30-link-ss": "01000800",
-      "30-toon-link-ww": "01020100",
-      "30-toon-zelda-ww": "01010100",
-      "other-wolf-link": "01000400",
-      "other-links-awakening": "01000700",
-      "other-zelda-loftwing": "01010200",
-      "botw-link-archer": "01000900",
-      "botw-link-rider": "01000a00",
-      "botw-zelda": "01010300",
-      "botw-guardian": "01050000",
-      "botw-bokoblin": "01060000",
-      "botw-mipha": "01070000",
-      "botw-daruk": "01080000",
-      "botw-revali": "01090000",
-      "botw-urbosa": "010a0000",
-      "totk-link": "01000b00",
-      "totk-zelda": "01010400",
-      "totk-ganondorf": "01040100",
-      "totk-tulin": "01090100",
-      "totk-yunobo": "01080100",
-      "totk-sidon": "01070100",
-      "totk-riju": "010a0100",
-      "totk-mineru": "010b0000"
-    };
-
-    const AMIIBO_API_IDS = {
-      "ssb-link": "00000002",
-      "ssb-toon-link": "000e0002",
-      "ssb-young-link": "03960002",
-      "ssb-zelda": "00050002",
-      "ssb-sheik": "00170002",
-      "ssb-ganondorf": "00260002",
-      "30-link-8bit": "00460002",
-      "30-link-oot": "00450002",
-      "30-link-mm": "004c0002",
-      "30-link-tp": "004b0002",
-      "30-link-ss": "004d0002",
-      "30-toon-link-ww": "00470002",
-      "30-toon-zelda-ww": "00480002",
-      "other-wolf-link": "00490002",
-      "other-links-awakening": "004e0002",
-      "other-zelda-loftwing": "00500002",
-      "botw-link-archer": "004a0002",
-      "botw-link-rider": "004f0002",
-      "botw-zelda": "00510002",
-      "botw-guardian": "00520002",
-      "botw-bokoblin": "00530002",
-      "botw-mipha": "038e0002",
-      "botw-daruk": "038f0002",
-      "botw-revali": "03900002",
-      "botw-urbosa": "03910002",
-      "totk-link": "039c0002",
-      "totk-zelda": "03b90002",
-      "totk-ganondorf": "03ba0002",
-      "totk-tulin": "03d00002",
-      "totk-yunobo": "03d10002",
-      "totk-sidon": "03d20002",
-      "totk-riju": "03d30002",
-      "totk-mineru": "03d40002"
-    };
-
-    const AMIIBO_API_MATCHERS = {
-      "ssb-link": (a) => a.amiiboSeries.includes("Smash") && a.name === "Link",
-      "ssb-toon-link": (a) => a.amiiboSeries.includes("Smash") && a.name === "Toon Link",
-      "ssb-young-link": (a) => a.amiiboSeries.includes("Smash") && a.name === "Young Link",
-      "ssb-zelda": (a) => a.amiiboSeries.includes("Smash") && a.name === "Zelda",
-      "ssb-sheik": (a) => a.amiiboSeries.includes("Smash") && a.name === "Sheik",
-      "ssb-ganondorf": (a) => a.amiiboSeries.includes("Smash") && a.name === "Ganondorf",
-      "30-link-8bit": (a) => a.name.toLowerCase().includes("8-bit"),
-      "30-link-oot": (a) => a.name.toLowerCase().includes("ocarina of time"),
-      "30-link-mm": (a) => a.name.toLowerCase().includes("majora"),
-      "30-link-tp": (a) => a.name.toLowerCase().includes("twilight princess") && a.character === "Link",
-      "30-link-ss": (a) => a.name.toLowerCase().includes("skyward sword"),
-      "30-toon-link-ww": (a) => a.name.toLowerCase().includes("toon link") && a.amiiboSeries.includes("Zelda"),
-      "30-toon-zelda-ww": (a) => a.name.toLowerCase().includes("toon zelda"),
-      "other-wolf-link": (a) => a.name.toLowerCase().includes("wolf link"),
-      "other-links-awakening": (a) => a.name.toLowerCase().includes("awakening"),
-      "other-zelda-loftwing": (a) => a.name.toLowerCase().includes("loftwing"),
-      "botw-link-archer": (a) => a.name.toLowerCase().includes("archer"),
-      "botw-link-rider": (a) => a.name.toLowerCase().includes("rider"),
-      "botw-zelda": (a) => a.amiiboSeries.includes("Zelda") && a.name === "Zelda",
-      "botw-guardian": (a) => a.name.toLowerCase().includes("guardian"),
-      "botw-bokoblin": (a) => a.name.toLowerCase().includes("bokoblin"),
-      "botw-mipha": (a) => a.name.toLowerCase().includes("mipha"),
-      "botw-daruk": (a) => a.name.toLowerCase().includes("daruk"),
-      "botw-revali": (a) => a.name.toLowerCase().includes("revali"),
-      "botw-urbosa": (a) => a.name.toLowerCase().includes("urbosa"),
-      "totk-link": (a) => a.name.toLowerCase().includes("tears of the kingdom") && a.character === "Link",
-      "totk-zelda": (a) => a.name.toLowerCase().includes("tears of the kingdom") && a.character === "Zelda",
-      "totk-ganondorf": (a) => a.name.toLowerCase().includes("tears of the kingdom") && a.character === "Ganondorf",
-      "totk-tulin": (a) => a.name.toLowerCase().includes("tulin"),
-      "totk-yunobo": (a) => a.name.toLowerCase().includes("yunobo"),
-      "totk-sidon": (a) => a.name.toLowerCase().includes("sidon"),
-      "totk-riju": (a) => a.name.toLowerCase().includes("riju"),
-      "totk-mineru": (a) => a.name.toLowerCase().includes("mineru")
-    };
-
-    const realAmiiboImages = {};
-    const AMIIBO_CACHE_KEY = "zelda_amiiboapi_cache_v1";
-
     // Imágenes locales guardadas en la carpeta ./img/
     const LOCAL_AMIIBO_IMAGES = {
       "botw-link-archer": "./img/1_link_arquero.jpg",
@@ -942,7 +831,27 @@
       "botw-daruk": "./img/7_daruk.jpg",
       "botw-revali": "./img/8_revali.jpg",
       "botw-urbosa": "./img/9_urbosa.jpg",
-      "totk-ganondorf": "./img/16_totk_ganondorf.jpg"
+      "totk-link": "./img/10_link_totk.jpg",
+      "totk-zelda": "./img/11_zelda_totk.jpg",
+      "totk-tulin": "./img/12_tulin_totk.jpg",
+      "totk-yunobo": "./img/13_yunobo_totk.jpg",
+      "totk-sidon": "./img/14_sidon_totk.jpg",
+      "totk-riju": "./img/15_riju_totk.jpg",
+      "totk-ganondorf": "./img/16_totk_ganondorf.jpg",
+      "totk-mineru": "./img/17_golem_mineru_totk.jpg",
+      "30-link-8bit": "./img/18_link_8-bit.jpg",
+      "30-link-oot": "./img/19_link_ocarina_of_time.jpg",
+      "30-link-mm": "./img/20_link_majorask_mask.jpg",
+      "30-link-tp": "./img/21_link_twilight_princess.jpg",
+      "30-link-ss": "./img/22_link_skyward_sword.jpg",
+      "30-toon-link-ww": "./img/23_ToonLink_ww.jpg",
+      "30-toon-zelda-ww": "./img/24_ToonZelda_ww.jpg",
+      "ssb-link": "./img/25_link_smash_bros.jpg",
+      "ssb-toon-link": "./img/26_toon_link_smash_bros.jpg",
+      "ssb-young-link": "./img/27_young_link_smash_bros.jpg",
+      "ssb-zelda": "./img/28_zelda_smash_bros.jpg",
+      "ssb-sheik": "./img/29_sheik_smash_bros.jpg",
+      "ssb-ganondorf": "./img/30_ganondorf_smash_bros.jpg"
     };
 
     function loadFavorites() {
@@ -992,32 +901,6 @@
       }, 1800);
     }
 
-    function buildAmiiboRawImageUrl(id) {
-      const head = AMIIBO_HEAD_CODES[id];
-      const tail = AMIIBO_API_IDS[id];
-      if (head && tail) {
-        return `https://raw.githubusercontent.com/N3evin/AmiiboAPI/master/images/icon_${head}-${tail}.png`;
-      }
-      return null;
-    }
-
-    function applyAmiiboApiList(list) {
-      let updated = false;
-      for (const [id, matcher] of Object.entries(AMIIBO_API_MATCHERS)) {
-        const found = list.find(matcher);
-        if (found && found.image && realAmiiboImages[id] !== found.image) {
-          realAmiiboImages[id] = found.image;
-          updated = true;
-        }
-      }
-      return updated;
-    }
-
-    async function loadRealAmiiboImages() {
-      // Modo estable: usar siempre el emblema/ícono local sin peticiones externas ni imágenes rotas.
-      renderGrid();
-    }
-
     function getAmiiboThumb(item, size = 160) {
       const accent = item.accent || "#38bdf8";
       const shortLabel = item.name.split("(")[0].trim().slice(0, 14);
@@ -1032,7 +915,7 @@
       return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
     }
 
-    function createAmiiboImgHtml(item, size = 160, imgClass = "h-full w-full object-contain", fallbackClass = "text-2xl") {
+    function createAmiiboImgHtml(item, size = 160, imgClass = "h-full w-full object-contain") {
       const thumbUrl = getAmiiboThumb(item, size);
       const localUrl = LOCAL_AMIIBO_IMAGES[item.id];
       const src = localUrl || thumbUrl;
@@ -1049,8 +932,6 @@
         />
       `;
     }
-
-    window.handleAmiiboImgError = function () {};
 
     function getFilteredAmiibos() {
       const q = state.search.trim().toLowerCase();
@@ -1127,7 +1008,7 @@
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
                   <div class="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border bg-obsidian p-0.5" style="border-color: ${item.accent}66;">
-                    ${createAmiiboImgHtml(item, 140, "h-full w-full object-contain transition duration-300 group-hover:scale-110", "text-2xl")}
+                    ${createAmiiboImgHtml(item, 140, "h-full w-full object-contain transition duration-300 group-hover:scale-110")}
                   </div>
                   <div class="min-w-0">
                     <h3 class="truncate font-semibold text-slate-100 group-hover:text-zonai transition">${item.name}</h3>
@@ -1193,7 +1074,7 @@
               title="Ver imagen en grande"
               aria-label="Ver imagen en grande de ${item.name}"
             >
-              ${createAmiiboImgHtml(item, 160, "h-full w-full rounded-xl", "text-2xl")}
+              ${createAmiiboImgHtml(item, 160, "h-full w-full rounded-xl")}
               <span class="pointer-events-none absolute inset-0 flex items-end justify-end rounded-2xl bg-black/0 p-1 text-[10px] opacity-0 transition group-hover:bg-black/25 group-hover:opacity-100">🔍</span>
             </button>
             <div class="min-w-0">
@@ -1247,7 +1128,7 @@
         <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-obsidian/75 p-3">
           <button type="button" data-fav-open="${item.id}" class="flex min-w-0 flex-1 items-center gap-3 text-left">
             <div class="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-700 bg-sheikah p-0.5">
-              ${createAmiiboImgHtml(item, 96, "h-full w-full object-contain", "text-lg")}
+              ${createAmiiboImgHtml(item, 96, "h-full w-full object-contain")}
             </div>
             <div class="min-w-0">
               <p class="truncate text-sm font-semibold text-slate-100">${item.name}</p>
@@ -1424,7 +1305,6 @@
 
     updateCounters();
     renderGrid();
-    loadRealAmiiboImages();
   </script>
 </body>
 </html>
