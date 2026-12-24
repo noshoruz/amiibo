@@ -999,6 +999,41 @@
       return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
     }
 
+    function createAmiiboImgHtml(item, size = 160, imgClass = "h-full w-full object-contain", fallbackClass = "text-2xl") {
+      const thumbUrl = getAmiiboThumb(item, size);
+      const rawUrl = buildAmiiboRawImageUrl(item.id) || "";
+      const safeRawUrl = rawUrl.replace(/'/g, "\\'");
+
+      return `
+        <img
+          src="${thumbUrl}"
+          alt="${item.name}"
+          loading="lazy"
+          data-raw-url="${rawUrl}"
+          class="${imgClass}"
+          onerror="handleAmiiboImgError(this, '${safeRawUrl}')"
+        />
+        <div class="hidden h-full w-full flex-col items-center justify-center text-center leading-none">
+          <span class="${fallbackClass}">${item.icon}</span>
+        </div>
+      `;
+    }
+
+    window.handleAmiiboImgError = function (img, rawUrl) {
+      if (!img) return;
+      const fallback = img.nextElementSibling;
+      if (img.dataset.retried !== "1" && rawUrl && img.src !== rawUrl) {
+        img.dataset.retried = "1";
+        img.src = rawUrl;
+        return;
+      }
+      img.onerror = null;
+      img.style.display = "none";
+      if (fallback) {
+        fallback.style.display = "flex";
+      }
+    };
+
     function getFilteredAmiibos() {
       const q = state.search.trim().toLowerCase();
       return AMIIBO_DATA.filter(item => {
@@ -1076,16 +1111,7 @@
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
                   <div class="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border bg-obsidian p-0.5" style="border-color: ${item.accent}66;">
-                    <img
-                      src="${thumbUrl}"
-                      alt="${item.name}"
-                      loading="lazy"
-                      class="h-full w-full object-contain transition duration-300 group-hover:scale-110"
-                      onerror="if(this.dataset.retried!=='1' && '${rawUrl}'){this.dataset.retried='1';this.src='${rawUrl}';}else{this.style.display='none'; if(this.nextElementSibling)this.nextElementSibling.style.display='flex';}"
-                    />
-                    <div class="hidden h-full w-full flex-col items-center justify-center text-center leading-none">
-                      <span class="text-xl">${item.icon}</span>
-                    </div>
+                    ${createAmiiboImgHtml(item, 140, "h-full w-full object-contain transition duration-300 group-hover:scale-110", "text-xl")}
                   </div>
                   <div class="min-w-0">
                     <h3 class="truncate font-semibold text-slate-100 group-hover:text-zonai transition">${item.name}</h3>
@@ -1134,8 +1160,6 @@
       if (!keepTab) state.modalGame = state.game;
 
       const isFav = state.favorites.has(item.id);
-      const thumbUrl = getAmiiboThumb(item, 160);
-      const rawUrl = buildAmiiboRawImageUrl(item.id) || "";
       const showTotk = state.modalGame === "all" || state.modalGame === "totk";
       const showBotw = state.modalGame === "all" || state.modalGame === "botw";
       const showOotr = state.modalGame === "all" || state.modalGame === "ootr";
@@ -1145,7 +1169,7 @@
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pr-10">
           <div class="flex items-center gap-3.5 min-w-0">
             <div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border bg-obsidian p-1" style="border-color: ${item.accent}66;">
-              <img src="${thumbUrl}" alt="${item.name}" class="h-full w-full object-contain" onerror="if(this.dataset.retried!=='1' && '${rawUrl}'){this.dataset.retried='1';this.src='${rawUrl}';}" />
+              ${createAmiiboImgHtml(item, 160, "h-full w-full object-contain", "text-2xl")}
             </div>
             <div class="min-w-0">
               <span class="inline-block rounded-full border border-slate-700 bg-obsidian/80 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">${item.series}</span>
@@ -1197,7 +1221,9 @@
       container.innerHTML = favItems.map(item => `
         <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-obsidian/75 p-3">
           <button type="button" data-fav-open="${item.id}" class="flex min-w-0 flex-1 items-center gap-3 text-left">
-            <img src="${getAmiiboThumb(item, 80)}" alt="${item.name}" class="h-11 w-11 shrink-0 rounded-lg border border-slate-700 bg-sheikah object-contain p-0.5" />
+            <div class="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-700 bg-sheikah p-0.5">
+              ${createAmiiboImgHtml(item, 96, "h-full w-full object-contain", "text-lg")}
+            </div>
             <div class="min-w-0">
               <p class="truncate text-sm font-semibold text-slate-100">${item.name}</p>
               <p class="truncate text-[11px] text-slate-400">${item.series}</p>
