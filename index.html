@@ -989,7 +989,7 @@
     }
 
     async function loadRealAmiiboImages() {
-      // Sin peticiones externas a AmiiboAPI/GitHub para evitar imágenes rotas y reintentos fallidos
+      // Modo estable: usar siempre el emblema/ícono local sin peticiones externas ni imágenes rotas.
       renderGrid();
     }
 
@@ -1008,129 +1008,18 @@
     }
 
     function createAmiiboImgHtml(item, size = 160, imgClass = "h-full w-full object-contain", fallbackClass = "text-2xl") {
-      return `
-        <div class="flex h-full w-full items-center justify-center leading-none" aria-label="${item.name}">
-          <span class="${fallbackClass}">${item.icon}</span>
-        </div>
-      `;
-    }
-
-    window.handleAmiiboImgError = function () {};
-      for (const url of endpoints) {
-        try {
-          const res = await fetch(url);
-          if (!res.ok) continue;
-          const data = await res.json();
-          const rawList = Array.isArray(data.amiibo) ? data.amiibo : (data.amiibo ? [data.amiibo] : []);
-          const list = rawList.filter(
-            (a) => {
-              const gs = (a.gameSeries || "").toLowerCase();
-              const as = (a.amiiboSeries || "").toLowerCase();
-              return gs.includes("zelda") || as.includes("zelda") || as.includes("smash");
-            }
-          );
-          if (!list.length) continue;
-
-          if (applyAmiiboApiList(list)) {
-            try {
-              localStorage.setItem(AMIIBO_CACHE_KEY, JSON.stringify(realAmiiboImages));
-            } catch {}
-            renderGrid();
-            const modal = document.getElementById("detailModal");
-            const activeId = modal?.dataset.activeId;
-            if (modal && !modal.classList.contains("hidden") && activeId) {
-              openModal(activeId, true);
-            }
-            const favModal = document.getElementById("favoritesModal");
-            if (favModal && !favModal.classList.contains("hidden")) {
-              renderFavoritesModal();
-            }
-          }
-          break;
-        } catch {}
-      }
-    }
-
-    function getAmiiboThumb(item, size = 160) {
-      if (realAmiiboImages[item.id]) return realAmiiboImages[item.id];
-      const rawUrl = buildAmiiboRawImageUrl(item.id);
-      if (rawUrl) return rawUrl;
-      const accent = item.accent || "#38bdf8";
-      const shortLabel = item.name.split("(")[0].trim().slice(0, 14);
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 160 160">
-          <rect width="160" height="160" rx="24" fill="#0f172a"/>
-          <circle cx="80" cy="66" r="40" fill="#070b14" stroke="${accent}" stroke-width="2.5"/>
-          <text x="80" y="79" font-size="44" text-anchor="middle" dominant-baseline="middle">${item.icon}</text>
-          <text x="80" y="135" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#f8fafc" text-anchor="middle">${shortLabel}</text>
-        </svg>
-      `.trim();
-      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-    }
-
-    function createAmiiboImgHtml(item, size = 160, imgClass = "h-full w-full object-contain", fallbackClass = "text-2xl") {
       const thumbUrl = getAmiiboThumb(item, size);
-      const rawUrl = buildAmiiboRawImageUrl(item.id) || "";
-      const safeRawUrl = rawUrl.replace(/'/g, "\\'");
-
       return `
         <img
           src="${thumbUrl}"
           alt="${item.name}"
           loading="lazy"
-          data-amiibo-id="${item.id}"
-          data-raw-url="${rawUrl}"
           class="${imgClass}"
-          onerror="handleAmiiboImgError(this, '${safeRawUrl}')"
         />
-        <div class="hidden h-full w-full flex-col items-center justify-center text-center leading-none">
-          <span class="${fallbackClass}">${item.icon}</span>
-        </div>
       `;
     }
 
-    window.handleAmiiboImgError = function (img, rawUrl) {
-      if (!img) return;
-      const fallback = img.nextElementSibling;
-      const id = img.dataset.amiiboId;
-      const apiUrl = id ? realAmiiboImages[id] : null;
-      const tail = id ? AMIIBO_API_IDS[id] : null;
-      const apiDirectUrl = tail ? `https://www.amiiboapi.com/api/amiibo/?id=${tail}` : null;
-      const candidates = [apiUrl, rawUrl].filter(u => u && u !== img.src);
-
-      if (img.dataset.retried !== "1" && candidates.length > 0) {
-        img.dataset.retried = "1";
-        img.src = candidates[0];
-        return;
-      }
-
-      if (img.dataset.apiChecked !== "1" && apiDirectUrl && id) {
-        img.dataset.apiChecked = "1";
-        fetch(apiDirectUrl)
-          .then(r => r.ok ? r.json() : null)
-          .then(d => {
-            const imgUrl = d?.amiibo?.image;
-            if (imgUrl && imgUrl !== img.src) {
-              realAmiiboImages[id] = imgUrl;
-              img.src = imgUrl;
-            } else {
-              throw new Error("no image");
-            }
-          })
-          .catch(() => {
-            img.onerror = null;
-            img.style.display = "none";
-            if (fallback) fallback.style.display = "flex";
-          });
-        return;
-      }
-
-      img.onerror = null;
-      img.style.display = "none";
-      if (fallback) {
-        fallback.style.display = "flex";
-      }
-    };
+    window.handleAmiiboImgError = function () {};
 
     function getFilteredAmiibos() {
       const q = state.search.trim().toLowerCase();
@@ -1445,12 +1334,13 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=8", { updateViaCache: "none" }).catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=9", { updateViaCache: "none" }).catch(() => {});
       });
     }
 
     updateCounters();
     renderGrid();
+    loadRealAmiiboImages();
   </script>
 </body>
 </html>
