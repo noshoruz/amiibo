@@ -336,7 +336,7 @@
   </main>
 
   <footer class="mt-10 border-t border-slate-800/70 bg-obsidian/70 py-6 text-center text-xs text-slate-500">
-    <p>Códice Amiibo de Hyrule — Progreso guardado automáticamente en tu navegador (<span class="text-slate-400">localStorage</span>).</p>
+    <p>Códice Amiibo de Hyrule</p>
   </footer>
 
   <!-- Detail Modal -->
@@ -379,15 +379,29 @@
         accent: "#38bdf8",
         types: ["Armadura/Atuendo", "Montura/Compañero", "Tela de Paravela"],
         totk: {
-          drops: ["Tela del Crepúsculo", "Epona (1ª vez en superficie)", "Set del Crepúsculo (Gorro, Túnica, Pantalón)", "Caballero / Mandobles y escudos"],
+          drops: [
+            { item: "Tela del Crepúsculo", chance: "100% (1ª vez)" },
+            { item: "Epona (1ª vez en superficie)", chance: "Alta (1ª vez)" },
+            { item: "Set del Crepúsculo (Gorro, Túnica, Pantalón)", chance: "~25%" },
+            { item: "Caballero / Mandobles y escudos", chance: "~45%" }
+          ],
           note: "Epona solo aparece si no la tienes ya registrada y escaneas en la superficie (no islas celestes ni subsuelo)."
         },
         botw: {
-          drops: ["Epona (1ª vez garantizada tras Paravela)", "Set del Crepúsculo", "Espada / Escudo de Caballero", "Flechas y minerales"],
+          drops: [
+            { item: "Epona (1ª vez garantizada tras Paravela)", chance: "100% (1ª vez)" },
+            { item: "Set del Crepúsculo", chance: "~25%" },
+            { item: "Espada / Escudo de Caballero", chance: "~40%" },
+            { item: "Flechas y minerales", chance: "~85%" }
+          ],
           note: "Tras la Meseta de los Albores, el primer escaneo invoca a Epona. Si la pierdes antes de registrarla, puedes intentar de nuevo."
         },
         ootr: {
-          drops: ["Palos Deku / Nueces Deku", "Bombas y Flechas", "Jarra Mágica / Rupias"],
+          drops: [
+            { item: "Palos Deku / Nueces Deku", chance: "~55%" },
+            { item: "Bombas y Flechas", chance: "~35%" },
+            { item: "Jarra Mágica / Rupias", chance: "~10%" }
+          ],
           note: "Activa el uso de amiibo en Opciones → Menú de ítems → ZR."
         }
       },
@@ -399,15 +413,29 @@
         accent: "#38bdf8",
         types: ["Armadura/Atuendo", "Arma Exclusiva", "Tela de Paravela"],
         totk: {
-          drops: ["Tela del Viento", "Bumerán del Viento", "Set del Viento (Gorro, Túnica, Pantalón)", "Pescado y plantas"],
+          drops: [
+            { item: "Tela del Viento", chance: "100% (1ª vez)" },
+            { item: "Bumerán del Viento", chance: "~20%" },
+            { item: "Set del Viento (Gorro, Túnica, Pantalón)", chance: "~25%" },
+            { item: "Pescado y plantas", chance: "~85%" }
+          ],
           note: "Las armas exclusivas y el atuendo se repiten ocasionalmente en cofres diarios."
         },
         botw: {
-          drops: ["Bumerán del Viento", "Set del Viento", "Pescados de Hyrule", "Espadas de viajero / soldado"],
+          drops: [
+            { item: "Bumerán del Viento", chance: "~20%" },
+            { item: "Set del Viento", chance: "~25%" },
+            { item: "Pescados de Hyrule", chance: "~85%" },
+            { item: "Espadas de viajero / soldado", chance: "~40%" }
+          ],
           note: "Requiere tener la Paravela y al menos 1 Bestia Divina para maximizar la probabilidad del Bumerán del Viento."
         },
         ootr: {
-          drops: ["Flechas / Bombas", "Nueces Deku", "Rupias"],
+          drops: [
+            { item: "Flechas / Bombas", chance: "~45%" },
+            { item: "Nueces Deku", chance: "~40%" },
+            { item: "Rupias", chance: "~15%" }
+          ],
           note: "Funciona como escaneo diario estándar en OoT Remake (Switch 2)."
         }
       },
@@ -419,15 +447,29 @@
         accent: "#38bdf8",
         types: ["Armadura/Atuendo", "Arma Exclusiva", "Tela de Paravela"],
         totk: {
-          drops: ["Tela de la Fiera Deidad", "Espada de la Fiera Deidad", "Set de la Fiera Deidad (Gorro, Armadura, Pantalón)", "Materiales varios"],
+          drops: [
+            { item: "Tela de la Fiera Deidad", chance: "100% (1ª vez)" },
+            { item: "Espada de la Fiera Deidad", chance: "~20%" },
+            { item: "Set de la Fiera Deidad (Gorro, Armadura, Pantalón)", chance: "~25%" },
+            { item: "Materiales varios", chance: "~80%" }
+          ],
           note: "Equivalente en drops raros al amiibo de Link Majora's Mask."
         },
         botw: {
-          drops: ["Espada de la Fiera Deidad", "Set de la Fiera Deidad", "Mandobles y escudos", "Consumibles"],
+          drops: [
+            { item: "Espada de la Fiera Deidad", chance: "~20%" },
+            { item: "Set de la Fiera Deidad", chance: "~25%" },
+            { item: "Mandobles y escudos", chance: "~40%" },
+            { item: "Consumibles", chance: "~80%" }
+          ],
           note: "Desbloquea el set clásico de Termina tras avanzar en la historia (1ª Bestia Divina para la espada)."
         },
         ootr: {
-          drops: ["Palos Deku", "Nueces Deku", "Jarra Mágica"],
+          drops: [
+            { item: "Palos Deku", chance: "~45%" },
+            { item: "Nueces Deku", chance: "~35%" },
+            { item: "Jarra Mágica", chance: "~20%" }
+          ],
           note: "Nota: La Máscara Retro exclusiva de OoT Remake requiere el nuevo amiibo Young Link (2026/2027)."
         }
       },
@@ -439,15 +481,29 @@
         accent: "#e6c15c",
         types: ["Arma Exclusiva", "Tela de Paravela", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela del Crepúsculo (Princesa)", "Arco del Crepúsculo", "Piedras preciosas (Zafiro, Rubí, Diamante)", "Hierbas y plantas"],
+          drops: [
+            { item: "Tela del Crepúsculo (Princesa)", chance: "100% (1ª vez)" },
+            { item: "Arco del Crepúsculo", chance: "~20%" },
+            { item: "Piedras preciosas (Zafiro, Rubí, Diamante)", chance: "~35%" },
+            { item: "Hierbas y plantas", chance: "~85%" }
+          ],
           note: "El Arco del Crepúsculo dispara flechas con un alcance recto excelente."
         },
         botw: {
-          drops: ["Arco del Crepúsculo", "Piedras preciosas", "Plantas y flores", "Escudo real / Caballero"],
+          drops: [
+            { item: "Arco del Crepúsculo", chance: "~20%" },
+            { item: "Piedras preciosas", chance: "~35%" },
+            { item: "Plantas y flores", chance: "~85%" },
+            { item: "Escudo real / Caballero", chance: "~30%" }
+          ],
           note: "El Arco del Crepúsculo solo aparece tras derrotar al menos a 1 Bestia Divina."
         },
         ootr: {
-          drops: ["Jarras Mágicas", "Corazones / Rupias", "Nueces Deku"],
+          drops: [
+            { item: "Jarras Mágicas", chance: "~40%" },
+            { item: "Corazones / Rupias", chance: "~35%" },
+            { item: "Nueces Deku", chance: "~25%" }
+          ],
           note: "Escaneo diario de apoyo en OoT Remake."
         }
       },
@@ -459,15 +515,29 @@
         accent: "#38bdf8",
         types: ["Armadura/Atuendo", "Arma Exclusiva", "Tela de Paravela"],
         totk: {
-          drops: ["Tela de Sheik", "Máscara de Sheik", "Armas Sheikah (Sable, Guadaña)", "Setas y flechas"],
+          drops: [
+            { item: "Tela de Sheik", chance: "100% (1ª vez)" },
+            { item: "Máscara de Sheik", chance: "~25%" },
+            { item: "Armas Sheikah (Sable, Guadaña)", chance: "~35%" },
+            { item: "Setas y flechas", chance: "~80%" }
+          ],
           note: "La Máscara de Sheik aumenta el sigilo y combina con el set Sheikah."
         },
         botw: {
-          drops: ["Máscara de Sheik", "Armas Sheikah", "Flechas elementales", "Setas sigilosas"],
+          drops: [
+            { item: "Máscara de Sheik", chance: "~25%" },
+            { item: "Armas Sheikah", chance: "~35%" },
+            { item: "Flechas elementales", chance: "~45%" },
+            { item: "Setas sigilosas", chance: "~80%" }
+          ],
           note: "Muy útil al inicio para conseguir armas de sigilo y hongos."
         },
         ootr: {
-          drops: ["Nueces Deku", "Palos Deku", "Jarra Mágica"],
+          drops: [
+            { item: "Nueces Deku", chance: "~45%" },
+            { item: "Palos Deku", chance: "~35%" },
+            { item: "Jarra Mágica", chance: "~20%" }
+          ],
           note: "Ideal para reponer recursos antes de una mazmorra."
         }
       },
@@ -479,15 +549,29 @@
         accent: "#f43f5e",
         types: ["Arma Exclusiva", "Tela de Paravela", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela del Rey Demonio", "Espada de los Siete Sabios", "Mandobles de hierro y Gerudo", "Piedras preciosas y rupias"],
+          drops: [
+            { item: "Tela del Rey Demonio", chance: "100% (1ª vez)" },
+            { item: "Espada de los Siete Sabios", chance: "~20%" },
+            { item: "Mandobles de hierro y Gerudo", chance: "~40%" },
+            { item: "Piedras preciosas y rupias", chance: "~50%" }
+          ],
           note: "La Espada de los Siete Sabios es una de las espadas a una mano más potentes en apariencia."
         },
         botw: {
-          drops: ["Espada de los Siete Sabios", "Rupias (hasta 100)", "Mandobles y mazas", "Gemas"],
+          drops: [
+            { item: "Espada de los Siete Sabios", chance: "~20%" },
+            { item: "Rupias (hasta 100)", chance: "~45%" },
+            { item: "Mandobles y mazas", chance: "~40%" },
+            { item: "Gemas", chance: "~30%" }
+          ],
           note: "La espada exclusiva requiere haber completado al menos 1 Bestia Divina."
         },
         ootr: {
-          drops: ["Bombas", "Flechas", "Rupias"],
+          drops: [
+            { item: "Bombas", chance: "~45%" },
+            { item: "Flechas", chance: "~35%" },
+            { item: "Rupias", chance: "~20%" }
+          ],
           note: "Útil para rellenar explosivos antes de jefes."
         }
       },
@@ -499,15 +583,29 @@
         accent: "#2ee59d",
         types: ["Armadura/Atuendo", "Arma Exclusiva", "Tela de Paravela"],
         totk: {
-          drops: ["Tela de los Píxeles", "Espada de los Píxeles (Clásica)", "Set del Héroe (8-Bit)", "Barriles de rupias"],
+          drops: [
+            { item: "Tela de los Píxeles", chance: "100% (1ª vez)" },
+            { item: "Espada de los Píxeles (Clásica)", chance: "~20%" },
+            { item: "Set del Héroe (8-Bit)", chance: "~25%" },
+            { item: "Barriles de rupias", chance: "~65%" }
+          ],
           note: "Las rupias caen directamente del cielo junto al cofre."
         },
         botw: {
-          drops: ["Espada (Clásica)", "Set del Héroe (8-Bit)", "Barriles con rupias", "Escudos"],
+          drops: [
+            { item: "Espada (Clásica)", chance: "~20%" },
+            { item: "Set del Héroe (8-Bit)", chance: "~25%" },
+            { item: "Barriles con rupias", chance: "~65%" },
+            { item: "Escudos", chance: "~35%" }
+          ],
           note: "Un clásico favorito por sus barriles llenos de rupias."
         },
         ootr: {
-          drops: ["Rupias", "Palos Deku", "Corazones"],
+          drops: [
+            { item: "Rupias", chance: "~50%" },
+            { item: "Palos Deku", chance: "~30%" },
+            { item: "Corazones", chance: "~20%" }
+          ],
           note: "Consumibles diarios en Switch 2."
         }
       },
@@ -519,15 +617,29 @@
         accent: "#2ee59d",
         types: ["Armadura/Atuendo", "Arma Exclusiva", "Tela de Paravela"],
         totk: {
-          drops: ["Tela de la Lon Lon Ranch", "Espada de Biggoron", "Set del Tiempo (Gorro, Túnica, Pantalón)", "Carne de caza"],
+          drops: [
+            { item: "Tela de la Lon Lon Ranch", chance: "100% (1ª vez)" },
+            { item: "Espada de Biggoron", chance: "~20%" },
+            { item: "Set del Tiempo (Gorro, Túnica, Pantalón)", chance: "~25%" },
+            { item: "Carne de caza", chance: "~80%" }
+          ],
           note: "La Espada de Biggoron es un mandoble a dos manos de gran durabilidad."
         },
         botw: {
-          drops: ["Espada de Biggoron", "Set del Tiempo", "Carne y alimentos", "Armas de caballero"],
+          drops: [
+            { item: "Espada de Biggoron", chance: "~20%" },
+            { item: "Set del Tiempo", chance: "~25%" },
+            { item: "Carne y alimentos", chance: "~80%" },
+            { item: "Armas de caballero", chance: "~35%" }
+          ],
           note: "Excelente fuente diaria de carne gourmet."
         },
         ootr: {
-          drops: ["Palos Deku / Nueces Deku", "Flechas", "Jarra Mágica"],
+          drops: [
+            { item: "Palos Deku / Nueces Deku", chance: "~50%" },
+            { item: "Flechas", chance: "~30%" },
+            { item: "Jarra Mágica", chance: "~20%" }
+          ],
           note: "Bonus diario en el remake de OoT (Switch 2)."
         }
       },
@@ -539,15 +651,29 @@
         accent: "#a855f7",
         types: ["Armadura/Atuendo", "Arma Exclusiva", "Tela de Paravela"],
         totk: {
-          drops: ["Tela de Majora's Mask", "Espada de la Fiera Deidad", "Set de la Fiera Deidad", "Setas variadas"],
+          drops: [
+            { item: "Tela de Majora's Mask", chance: "100% (1ª vez)" },
+            { item: "Espada de la Fiera Deidad", chance: "~20%" },
+            { item: "Set de la Fiera Deidad", chance: "~25%" },
+            { item: "Setas variadas", chance: "~80%" }
+          ],
           note: "Una de las telas de paravela más populares y vistosas del juego."
         },
         botw: {
-          drops: ["Espada de la Fiera Deidad", "Set de la Fiera Deidad", "Setas y flechas", "Armas de soldado/caballero"],
+          drops: [
+            { item: "Espada de la Fiera Deidad", chance: "~20%" },
+            { item: "Set de la Fiera Deidad", chance: "~25%" },
+            { item: "Setas y flechas", chance: "~80%" },
+            { item: "Armas de soldado/caballero", chance: "~35%" }
+          ],
           note: "El set aumenta el ataque al llevar las tres piezas equipadas."
         },
         ootr: {
-          drops: ["Nueces Deku", "Bombas", "Jarra Mágica"],
+          drops: [
+            { item: "Nueces Deku", chance: "~45%" },
+            { item: "Bombas", chance: "~35%" },
+            { item: "Jarra Mágica", chance: "~20%" }
+          ],
           note: "Consumibles aleatorios diarios."
         }
       },
@@ -559,15 +685,29 @@
         accent: "#e6c15c",
         types: ["Armadura/Atuendo", "Montura/Compañero", "Tela de Paravela"],
         totk: {
-          drops: ["Tela del Crepúsculo", "Epona (1ª vez en superficie)", "Set del Crepúsculo", "Armas y carne"],
+          drops: [
+            { item: "Tela del Crepúsculo", chance: "100% (1ª vez)" },
+            { item: "Epona (1ª vez en superficie)", chance: "Alta (1ª vez)" },
+            { item: "Set del Crepúsculo", chance: "~25%" },
+            { item: "Armas y carne", chance: "~75%" }
+          ],
           note: "Comparte la invocación especial de Epona con Link (SSB)."
         },
         botw: {
-          drops: ["Epona (1ª vez)", "Set del Crepúsculo", "Armas de caballero", "Materiales"],
+          drops: [
+            { item: "Epona (1ª vez)", chance: "100% (1ª vez)" },
+            { item: "Set del Crepúsculo", chance: "~25%" },
+            { item: "Armas de caballero", chance: "~40%" },
+            { item: "Materiales", chance: "~80%" }
+          ],
           note: "Puedes registrar a Epona en cualquier rancho."
         },
         ootr: {
-          drops: ["Flechas", "Palos Deku", "Rupias"],
+          drops: [
+            { item: "Flechas", chance: "~40%" },
+            { item: "Palos Deku", chance: "~35%" },
+            { item: "Rupias", chance: "~25%" }
+          ],
           note: "Escaneo diario estándar."
         }
       },
@@ -579,15 +719,29 @@
         accent: "#38bdf8",
         types: ["Armadura/Atuendo", "Arma Exclusiva", "Tela de Paravela"],
         totk: {
-          drops: ["Tela de la Diosa", "Espada Blanca de los Cielos", "Set de los Cielos", "Cajas de madera y flechas"],
+          drops: [
+            { item: "Tela de la Diosa", chance: "100% (1ª vez)" },
+            { item: "Espada Blanca de los Cielos", chance: "~20%" },
+            { item: "Set de los Cielos", chance: "~25%" },
+            { item: "Cajas de madera y flechas", chance: "~80%" }
+          ],
           note: "La Espada Blanca de los Cielos brilla con una estética icónica."
         },
         botw: {
-          drops: ["Espada Blanca de los Cielos", "Set de los Cielos", "Flechas y escudos", "Cajas de madera"],
+          drops: [
+            { item: "Espada Blanca de los Cielos", chance: "~20%" },
+            { item: "Set de los Cielos", chance: "~25%" },
+            { item: "Flechas y escudos", chance: "~75%" },
+            { item: "Cajas de madera", chance: "~60%" }
+          ],
           note: "Gran opción para conseguir cajas con flechas."
         },
         ootr: {
-          drops: ["Flechas", "Jarra Mágica", "Rupias"],
+          drops: [
+            { item: "Flechas", chance: "~45%" },
+            { item: "Jarra Mágica", chance: "~30%" },
+            { item: "Rupias", chance: "~25%" }
+          ],
           note: "Consumibles aleatorios diarios."
         }
       },
@@ -599,15 +753,29 @@
         accent: "#38bdf8",
         types: ["Armadura/Atuendo", "Arma Exclusiva", "Tela de Paravela"],
         totk: {
-          drops: ["Tela del Viento", "Bumerán del Viento", "Set del Viento", "Pescados"],
+          drops: [
+            { item: "Tela del Viento", chance: "100% (1ª vez)" },
+            { item: "Bumerán del Viento", chance: "~20%" },
+            { item: "Set del Viento", chance: "~25%" },
+            { item: "Pescados", chance: "~85%" }
+          ],
           note: "Ideal para abastecerse de pescado y obtener el Set del Viento."
         },
         botw: {
-          drops: ["Bumerán del Viento", "Set del Viento", "Pescados variados", "Armas de viajero"],
+          drops: [
+            { item: "Bumerán del Viento", chance: "~20%" },
+            { item: "Set del Viento", chance: "~25%" },
+            { item: "Pescados variados", chance: "~85%" },
+            { item: "Armas de viajero", chance: "~40%" }
+          ],
           note: "Mismos drops principales que Toon Link (SSB)."
         },
         ootr: {
-          drops: ["Rupias", "Palos Deku", "Nueces Deku"],
+          drops: [
+            { item: "Rupias", chance: "~40%" },
+            { item: "Palos Deku", chance: "~35%" },
+            { item: "Nueces Deku", chance: "~25%" }
+          ],
           note: "Escaneo diario estándar."
         }
       },
@@ -619,15 +787,29 @@
         accent: "#e6c15c",
         types: ["Arma Exclusiva", "Tela de Paravela", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela de la Princesa de Hyrule", "Escudo del Viento (del Héroe)", "Plantas y hierbas", "Piedras preciosas"],
+          drops: [
+            { item: "Tela de la Princesa de Hyrule", chance: "100% (1ª vez)" },
+            { item: "Escudo del Viento (del Héroe)", chance: "~20%" },
+            { item: "Plantas y hierbas", chance: "~85%" },
+            { item: "Piedras preciosas", chance: "~35%" }
+          ],
           note: "El Escudo del Viento tiene un diseño clásico muy elegante."
         },
         botw: {
-          drops: ["Escudo del Héroe", "Piedras preciosas", "Plantas", "Armas reales"],
+          drops: [
+            { item: "Escudo del Héroe", chance: "~20%" },
+            { item: "Piedras preciosas", chance: "~35%" },
+            { item: "Plantas", chance: "~85%" },
+            { item: "Armas reales", chance: "~30%" }
+          ],
           note: "Excelente para recolectar gemas y venderlas por rupias."
         },
         ootr: {
-          drops: ["Jarras Mágicas", "Corazones", "Rupias"],
+          drops: [
+            { item: "Jarras Mágicas", chance: "~45%" },
+            { item: "Corazones", chance: "~30%" },
+            { item: "Rupias", chance: "~25%" }
+          ],
           note: "Apoyo diario de magia y salud."
         }
       },
@@ -639,15 +821,26 @@
         accent: "#2ee59d",
         types: ["Montura/Compañero", "Tela de Paravela", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela del Espejo del Crepúsculo", "Mucha carne de caza (Normal, Primera, Gourmet)", "Sin invocación de lobo"],
+          drops: [
+            { item: "Tela del Espejo del Crepúsculo", chance: "100% (1ª vez)" },
+            { item: "Mucha carne de caza (Normal, Primera, Gourmet)", chance: "~90%" },
+            { item: "Sin invocación de lobo", chance: "0%" }
+          ],
           note: "A diferencia de BotW, en TotK no invoca a Link Lobo como compañero; en su lugar da una gran cantidad de carne."
         },
         botw: {
-          drops: ["Compañero Link Lobo (lucha y caza)", "Te guía hacia cofres/santuarios con el Sensor Sheikah"],
+          drops: [
+            { item: "Compañero Link Lobo (lucha y caza)", chance: "100%" },
+            { item: "Te guía hacia cofres/santuarios con el Sensor Sheikah", chance: "Activo" }
+          ],
           note: "Usa los corazones guardados en el amiibo (3 por defecto, hasta 20 desde Twilight Princess HD)."
         },
         ootr: {
-          drops: ["Corazones", "Rupias", "Palos Deku"],
+          drops: [
+            { item: "Corazones", chance: "~45%" },
+            { item: "Rupias", chance: "~35%" },
+            { item: "Palos Deku", chance: "~20%" }
+          ],
           note: "Consumibles diarios."
         }
       },
@@ -659,15 +852,26 @@
         accent: "#e6c15c",
         types: ["Armadura/Atuendo", "Tela de Paravela"],
         totk: {
-          drops: ["Tela de la Isla Koholint", "Set del Despertar (Máscara, Túnica, Pantalón)", "Frutas y recursos"],
+          drops: [
+            { item: "Tela de la Isla Koholint", chance: "100% (1ª vez)" },
+            { item: "Set del Despertar (Máscara, Túnica, Pantalón)", chance: "~25%" },
+            { item: "Frutas y recursos", chance: "~85%" }
+          ],
           note: "La cabeza estilo juguete del Set del Despertar es una de las más divertidas del juego."
         },
         botw: {
-          drops: ["Materiales y comida aleatoria (sin atuendo exclusivo en BotW)", "Cofre con arma estándar o rupias"],
+          drops: [
+            { item: "Materiales y comida aleatoria (sin atuendo exclusivo en BotW)", chance: "~85%" },
+            { item: "Cofre con arma estándar o rupias", chance: "~45%" }
+          ],
           note: "Al salir después de BotW, su drop exclusivo se estrenó en TotK."
         },
         ootr: {
-          drops: ["Palos Deku", "Nueces Deku", "Corazones"],
+          drops: [
+            { item: "Palos Deku", chance: "~40%" },
+            { item: "Nueces Deku", chance: "~35%" },
+            { item: "Corazones", chance: "~25%" }
+          ],
           note: "Escaneo diario estándar."
         }
       },
@@ -679,15 +883,25 @@
         accent: "#38bdf8",
         types: ["Tela de Paravela", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela de la Diosa (Alada)", "Plantas, flores y gemas", "Armas de buena calidad"],
+          drops: [
+            { item: "Tela de la Diosa (Alada)", chance: "100% (1ª vez)" },
+            { item: "Plantas, flores y gemas", chance: "~80%" },
+            { item: "Armas de buena calidad", chance: "~35%" }
+          ],
           note: "Combina muy bien con el Set de los Cielos."
         },
         botw: {
-          drops: ["Comida, hierbas y cofre estándar (sin drop exclusivo en BotW)"],
+          drops: [
+            { item: "Comida, hierbas y cofre estándar (sin drop exclusivo en BotW)", chance: "~85%" }
+          ],
           note: "Su tela exclusiva es propia de Tears of the Kingdom."
         },
         ootr: {
-          drops: ["Jarras Mágicas", "Flechas", "Rupias"],
+          drops: [
+            { item: "Jarras Mágicas", chance: "~40%" },
+            { item: "Flechas", chance: "~35%" },
+            { item: "Rupias", chance: "~25%" }
+          ],
           note: "Consumibles diarios."
         }
       },
@@ -699,15 +913,27 @@
         accent: "#38bdf8",
         types: ["Arma Exclusiva", "Tela de Paravela", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela de los Recuerdos", "Arcos (Soldado, Caballero, Real)", "Carne, pescado y flechas"],
+          drops: [
+            { item: "Tela de los Recuerdos", chance: "100% (1ª vez)" },
+            { item: "Arcos (Soldado, Caballero, Real)", chance: "~50%" },
+            { item: "Carne, pescado y flechas", chance: "~85%" }
+          ],
           note: "Muy útil para mantener un buen stock de arcos y flechas."
         },
         botw: {
-          drops: ["Arcos variados", "Flechas elementales", "Carne y pescado"],
+          drops: [
+            { item: "Arcos variados", chance: "~55%" },
+            { item: "Flechas elementales", chance: "~60%" },
+            { item: "Carne y pescado", chance: "~85%" }
+          ],
           note: "Ideal al principio para no quedarse sin flechas."
         },
         ootr: {
-          drops: ["Flechas", "Palos Deku", "Rupias"],
+          drops: [
+            { item: "Flechas", chance: "~55%" },
+            { item: "Palos Deku", chance: "~25%" },
+            { item: "Rupias", chance: "~20%" }
+          ],
           note: "Excelente si necesitas flechas rápidas."
         }
       },
@@ -719,15 +945,27 @@
         accent: "#38bdf8",
         types: ["Armadura/Atuendo", "Tela de Paravela", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela del Viajero (Hylian)", "Mandobles y lanzas de viajero/soldado", "Setas variadas"],
+          drops: [
+            { item: "Tela del Viajero (Hylian)", chance: "100% (1ª vez)" },
+            { item: "Mandobles y lanzas de viajero/soldado", chance: "~45%" },
+            { item: "Setas variadas", chance: "~80%" }
+          ],
           note: "La Silla y Brida de Viajero no están en este amiibo en TotK; se sustituyen por tela y armas."
         },
         botw: {
-          drops: ["Silla del Viajero y Brida del Viajero (para caballos)", "Armas de viajero/soldado", "Setas"],
+          drops: [
+            { item: "Silla del Viajero y Brida del Viajero (para caballos)", chance: "~30%" },
+            { item: "Armas de viajero/soldado", chance: "~45%" },
+            { item: "Setas", chance: "~80%" }
+          ],
           note: "Uno de los sets estéticos más clásicos para tu montura."
         },
         ootr: {
-          drops: ["Palos Deku", "Nueces Deku", "Rupias"],
+          drops: [
+            { item: "Palos Deku", chance: "~45%" },
+            { item: "Nueces Deku", chance: "~35%" },
+            { item: "Rupias", chance: "~20%" }
+          ],
           note: "Escaneo diario estándar."
         }
       },
@@ -739,15 +977,27 @@
         accent: "#e6c15c",
         types: ["Tela de Paravela", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela de la Familia Real", "Escudos reales", "Plantas y gemas"],
+          drops: [
+            { item: "Tela de la Familia Real", chance: "100% (1ª vez)" },
+            { item: "Escudos reales", chance: "~40%" },
+            { item: "Plantas y gemas", chance: "~80%" }
+          ],
           note: "Aporta muy buenos escudos de metal."
         },
         botw: {
-          drops: ["Escudo de la Familia Real / Escudo de Caballero", "Plantas y flores", "Piedras preciosas"],
+          drops: [
+            { item: "Escudo de la Familia Real / Escudo de Caballero", chance: "~45%" },
+            { item: "Plantas y flores", chance: "~85%" },
+            { item: "Piedras preciosas", chance: "~35%" }
+          ],
           note: "Útil para obtener escudos resistentes en el juego base."
         },
         ootr: {
-          drops: ["Jarras Mágicas", "Corazones", "Nueces Deku"],
+          drops: [
+            { item: "Jarras Mágicas", chance: "~45%" },
+            { item: "Corazones", chance: "~30%" },
+            { item: "Nueces Deku", chance: "~25%" }
+          ],
           note: "Apoyo diario de magia."
         }
       },
@@ -759,15 +1009,27 @@
         accent: "#f43f5e",
         types: ["Tela de Paravela", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela Sheikah Ancestral", "Cajas de metal", "Armas y materiales de buena calidad"],
+          drops: [
+            { item: "Tela Sheikah Ancestral", chance: "100% (1ª vez)" },
+            { item: "Cajas de metal", chance: "~55%" },
+            { item: "Armas y materiales de buena calidad", chance: "~70%" }
+          ],
           note: "Las armas ancestrales no regresan en TotK, pero la tela es espectacular."
         },
         botw: {
-          drops: ["Núcleo Ancestral / Núcleo Gigante", "Engranajes, ejes y tornillos ancestrales", "Armas ancestrales"],
+          drops: [
+            { item: "Núcleo Ancestral / Núcleo Gigante", chance: "~25%" },
+            { item: "Engranajes, ejes y tornillos ancestrales", chance: "~85%" },
+            { item: "Armas ancestrales", chance: "~35%" }
+          ],
           note: "El mejor amiibo para farmear materiales de armadura ancestral."
         },
         ootr: {
-          drops: ["Bombas", "Flechas", "Rupias"],
+          drops: [
+            { item: "Bombas", chance: "~50%" },
+            { item: "Flechas", chance: "~30%" },
+            { item: "Rupias", chance: "~20%" }
+          ],
           note: "Consumibles diarios."
         }
       },
@@ -779,15 +1041,27 @@
         accent: "#f97316",
         types: ["Tela de Paravela", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela de Bokoblin", "Carne de caza", "Armas Boko y cuernos"],
+          drops: [
+            { item: "Tela de Bokoblin", chance: "100% (1ª vez)" },
+            { item: "Carne de caza", chance: "~80%" },
+            { item: "Armas Boko y cuernos", chance: "~60%" }
+          ],
           note: "Muy práctico para materiales de combinación básica."
         },
         botw: {
-          drops: ["Armas de Bokoblin", "Carne", "Materiales de monstruo"],
+          drops: [
+            { item: "Armas de Bokoblin", chance: "~60%" },
+            { item: "Carne", chance: "~80%" },
+            { item: "Materiales de monstruo", chance: "~70%" }
+          ],
           note: "Útil al comienzo de la aventura."
         },
         ootr: {
-          drops: ["Bombas", "Palos Deku", "Nueces Deku"],
+          drops: [
+            { item: "Bombas", chance: "~40%" },
+            { item: "Palos Deku", chance: "~35%" },
+            { item: "Nueces Deku", chance: "~25%" }
+          ],
           note: "Consumibles aleatorios."
         }
       },
@@ -799,15 +1073,27 @@
         accent: "#38bdf8",
         types: ["Armadura/Atuendo", "Tela de Paravela", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela Zora", "Lanzas Zora", "Pescados y gemas"],
+          drops: [
+            { item: "Tela Zora", chance: "100% (1ª vez)" },
+            { item: "Lanzas Zora", chance: "~45%" },
+            { item: "Pescados y gemas", chance: "~80%" }
+          ],
           note: "El Casco Divino de Vah Ruta se obtiene explorando Hyrule en TotK."
         },
         botw: {
-          drops: ["Casco Divino de Vah Ruta (tras Bestia Divina)", "Armas Zora", "Pescados y flechas"],
+          drops: [
+            { item: "Casco Divino de Vah Ruta (tras Bestia Divina)", chance: "~30%" },
+            { item: "Armas Zora", chance: "~45%" },
+            { item: "Pescados y flechas", chance: "~85%" }
+          ],
           note: "Aumenta la velocidad de nado y muestra la vida de los enemigos."
         },
         ootr: {
-          drops: ["Jarras Mágicas", "Corazones", "Flechas"],
+          drops: [
+            { item: "Jarras Mágicas", chance: "~40%" },
+            { item: "Corazones", chance: "~35%" },
+            { item: "Flechas", chance: "~25%" }
+          ],
           note: "Consumibles diarios."
         }
       },
@@ -819,15 +1105,27 @@
         accent: "#f97316",
         types: ["Armadura/Atuendo", "Tela de Paravela", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela Goron", "Machacarocas / Armas Goron", "Minerales y piedras preciosas"],
+          drops: [
+            { item: "Tela Goron", chance: "100% (1ª vez)" },
+            { item: "Machacarocas / Armas Goron", chance: "~45%" },
+            { item: "Minerales y piedras preciosas", chance: "~85%" }
+          ],
           note: "Excelente para recolectar gemas cada día."
         },
         botw: {
-          drops: ["Casco Divino de Vah Rudania (tras Bestia Divina)", "Armas Goron", "Minerales"],
+          drops: [
+            { item: "Casco Divino de Vah Rudania (tras Bestia Divina)", chance: "~30%" },
+            { item: "Armas Goron", chance: "~45%" },
+            { item: "Minerales", chance: "~85%" }
+          ],
           note: "Otorga resistencia al fuego."
         },
         ootr: {
-          drops: ["Bombas", "Rupias", "Corazones"],
+          drops: [
+            { item: "Bombas", chance: "~45%" },
+            { item: "Rupias", chance: "~35%" },
+            { item: "Corazones", chance: "~20%" }
+          ],
           note: "Consumibles diarios."
         }
       },
@@ -839,15 +1137,27 @@
         accent: "#2ee59d",
         types: ["Armadura/Atuendo", "Tela de Paravela", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela Orni", "Arcos Orni", "Plantas y flechas"],
+          drops: [
+            { item: "Tela Orni", chance: "100% (1ª vez)" },
+            { item: "Arcos Orni", chance: "~50%" },
+            { item: "Plantas y flechas", chance: "~85%" }
+          ],
           note: "Gran fuente de arcos de precisión."
         },
         botw: {
-          drops: ["Casco Divino de Vah Medoh (tras Bestia Divina)", "Arcos Orni", "Flechas"],
+          drops: [
+            { item: "Casco Divino de Vah Medoh (tras Bestia Divina)", chance: "~30%" },
+            { item: "Arcos Orni", chance: "~50%" },
+            { item: "Flechas", chance: "~85%" }
+          ],
           note: "Protege contra el frío."
         },
         ootr: {
-          drops: ["Flechas", "Palos Deku", "Nueces Deku"],
+          drops: [
+            { item: "Flechas", chance: "~50%" },
+            { item: "Palos Deku", chance: "~30%" },
+            { item: "Nueces Deku", chance: "~20%" }
+          ],
           note: "Consumibles diarios."
         }
       },
@@ -859,15 +1169,27 @@
         accent: "#e6c15c",
         types: ["Armadura/Atuendo", "Tela de Paravela", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela Gerudo", "Cimitarras y escudos Gerudo", "Carne y frutas del desierto"],
+          drops: [
+            { item: "Tela Gerudo", chance: "100% (1ª vez)" },
+            { item: "Cimitarras y escudos Gerudo", chance: "~45%" },
+            { item: "Carne y frutas del desierto", chance: "~80%" }
+          ],
           note: "Las armas Gerudo duplican el poder del material combinado."
         },
         botw: {
-          drops: ["Casco Divino de Vah Naboris (tras Bestia Divina)", "Armas Gerudo", "Frutas y carne"],
+          drops: [
+            { item: "Casco Divino de Vah Naboris (tras Bestia Divina)", chance: "~30%" },
+            { item: "Armas Gerudo", chance: "~45%" },
+            { item: "Frutas y carne", chance: "~80%" }
+          ],
           note: "Otorga resistencia a la electricidad."
         },
         ootr: {
-          drops: ["Jarras Mágicas", "Bombas", "Rupias"],
+          drops: [
+            { item: "Jarras Mágicas", chance: "~40%" },
+            { item: "Bombas", chance: "~35%" },
+            { item: "Rupias", chance: "~25%" }
+          ],
           note: "Consumibles diarios."
         }
       },
@@ -879,15 +1201,25 @@
         accent: "#2ee59d",
         types: ["Tela de Paravela", "Arma Exclusiva", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela del Elegido", "Espadas, lanzas y mandobles de buena calidad", "Setas y frutas de cielo"],
+          drops: [
+            { item: "Tela del Elegido", chance: "100% (1ª vez)" },
+            { item: "Espadas, lanzas y mandobles de buena calidad", chance: "~50%" },
+            { item: "Setas y frutas de cielo", chance: "~85%" }
+          ],
           note: "La tela exclusiva luce el emblema del nuevo brazo Zonai."
         },
         botw: {
-          drops: ["Armas estándar y comida aleatoria (sin drop exclusivo en BotW)"],
+          drops: [
+            { item: "Armas estándar y comida aleatoria (sin drop exclusivo en BotW)", chance: "~85%" }
+          ],
           note: "Compatible como amiibo genérico de Zelda."
         },
         ootr: {
-          drops: ["Palos Deku", "Nueces Deku", "Flechas"],
+          drops: [
+            { item: "Palos Deku", chance: "~40%" },
+            { item: "Nueces Deku", chance: "~35%" },
+            { item: "Flechas", chance: "~25%" }
+          ],
           note: "Consumibles diarios."
         }
       },
@@ -899,15 +1231,25 @@
         accent: "#e6c15c",
         types: ["Tela de Paravela", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela de la Princesa Zelda", "Gemas y flores", "Escudos y armas"],
+          drops: [
+            { item: "Tela de la Princesa Zelda", chance: "100% (1ª vez)" },
+            { item: "Gemas y flores", chance: "~60%" },
+            { item: "Escudos y armas", chance: "~40%" }
+          ],
           note: "Una de las telas más detalladas y elegantes del juego."
         },
         botw: {
-          drops: ["Plantas, flores y gemas aleatorias"],
+          drops: [
+            { item: "Plantas, flores y gemas aleatorias", chance: "~85%" }
+          ],
           note: "Compatible como amiibo estándar."
         },
         ootr: {
-          drops: ["Jarras Mágicas", "Corazones", "Rupias"],
+          drops: [
+            { item: "Jarras Mágicas", chance: "~45%" },
+            { item: "Corazones", chance: "~30%" },
+            { item: "Rupias", chance: "~25%" }
+          ],
           note: "Consumibles diarios."
         }
       },
@@ -919,15 +1261,25 @@
         accent: "#f43f5e",
         types: ["Tela de Paravela", "Arma Exclusiva", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela del Rey Demonio (TotK)", "Armas Gerudo / Sombrías", "Carne y minerales raros"],
+          drops: [
+            { item: "Tela del Rey Demonio (TotK)", chance: "100% (1ª vez)" },
+            { item: "Armas Gerudo / Sombrías", chance: "~50%" },
+            { item: "Carne y minerales raros", chance: "~75%" }
+          ],
           note: "Diseñada con la estética oscura del Rey Demonio de TotK."
         },
         botw: {
-          drops: ["Armas estándar, carne y rupias aleatorias"],
+          drops: [
+            { item: "Armas estándar, carne y rupias aleatorias", chance: "~85%" }
+          ],
           note: "Compatible como amiibo estándar."
         },
         ootr: {
-          drops: ["Bombas", "Flechas", "Rupias"],
+          drops: [
+            { item: "Bombas", chance: "~45%" },
+            { item: "Flechas", chance: "~35%" },
+            { item: "Rupias", chance: "~20%" }
+          ],
           note: "Consumibles diarios."
         }
       },
@@ -939,15 +1291,25 @@
         accent: "#2ee59d",
         types: ["Tela de Paravela", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela de Tulin", "Arcos Orni y flechas", "Materiales de viento/caza"],
+          drops: [
+            { item: "Tela de Tulin", chance: "100% (1ª vez)" },
+            { item: "Arcos Orni y flechas", chance: "~55%" },
+            { item: "Materiales de viento/caza", chance: "~80%" }
+          ],
           note: "Ideal para acompañar al Sabio del Viento en tu equipo."
         },
         botw: {
-          drops: ["Materiales y comida aleatoria"],
+          drops: [
+            { item: "Materiales y comida aleatoria", chance: "~85%" }
+          ],
           note: "Escaneo genérico en BotW."
         },
         ootr: {
-          drops: ["Flechas", "Palos Deku", "Nueces Deku"],
+          drops: [
+            { item: "Flechas", chance: "~50%" },
+            { item: "Palos Deku", chance: "~30%" },
+            { item: "Nueces Deku", chance: "~20%" }
+          ],
           note: "Consumibles diarios."
         }
       },
@@ -959,15 +1321,25 @@
         accent: "#f97316",
         types: ["Tela de Paravela", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela de Yunobo", "Armas Goron y minerales", "Piedras preciosas"],
+          drops: [
+            { item: "Tela de Yunobo", chance: "100% (1ª vez)" },
+            { item: "Armas Goron y minerales", chance: "~55%" },
+            { item: "Piedras preciosas", chance: "~45%" }
+          ],
           note: "Excelente aporte diario de minerales."
         },
         botw: {
-          drops: ["Materiales y comida aleatoria"],
+          drops: [
+            { item: "Materiales y comida aleatoria", chance: "~85%" }
+          ],
           note: "Escaneo genérico en BotW."
         },
         ootr: {
-          drops: ["Bombas", "Rupias", "Corazones"],
+          drops: [
+            { item: "Bombas", chance: "~45%" },
+            { item: "Rupias", chance: "~35%" },
+            { item: "Corazones", chance: "~20%" }
+          ],
           note: "Consumibles diarios."
         }
       },
@@ -979,15 +1351,25 @@
         accent: "#38bdf8",
         types: ["Tela de Paravela", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela de Sidon", "Lanzas Zora", "Pescado y gemas"],
+          drops: [
+            { item: "Tela de Sidon", chance: "100% (1ª vez)" },
+            { item: "Lanzas Zora", chance: "~50%" },
+            { item: "Pescado y gemas", chance: "~80%" }
+          ],
           note: "Gran opción para conseguir escamas y armas Zora."
         },
         botw: {
-          drops: ["Materiales y comida aleatoria"],
+          drops: [
+            { item: "Materiales y comida aleatoria", chance: "~85%" }
+          ],
           note: "Escaneo genérico en BotW."
         },
         ootr: {
-          drops: ["Jarras Mágicas", "Corazones", "Rupias"],
+          drops: [
+            { item: "Jarras Mágicas", chance: "~40%" },
+            { item: "Corazones", chance: "~35%" },
+            { item: "Rupias", chance: "~25%" }
+          ],
           note: "Consumibles diarios."
         }
       },
@@ -999,15 +1381,25 @@
         accent: "#e6c15c",
         types: ["Tela de Paravela", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela de Riju", "Armas Gerudo", "Frutas del desierto y gemas"],
+          drops: [
+            { item: "Tela de Riju", chance: "100% (1ª vez)" },
+            { item: "Armas Gerudo", chance: "~50%" },
+            { item: "Frutas del desierto y gemas", chance: "~80%" }
+          ],
           note: "Complemento perfecto para tu equipamiento del desierto."
         },
         botw: {
-          drops: ["Materiales y comida aleatoria"],
+          drops: [
+            { item: "Materiales y comida aleatoria", chance: "~85%" }
+          ],
           note: "Escaneo genérico en BotW."
         },
         ootr: {
-          drops: ["Jarras Mágicas", "Flechas", "Bombas"],
+          drops: [
+            { item: "Jarras Mágicas", chance: "~40%" },
+            { item: "Flechas", chance: "~35%" },
+            { item: "Bombas", chance: "~25%" }
+          ],
           note: "Consumibles diarios."
         }
       },
@@ -1019,15 +1411,25 @@
         accent: "#a855f7",
         types: ["Tela de Paravela", "Materiales/Consumibles"],
         totk: {
-          drops: ["Tela de Mineru (Zonai)", "Cargas Zonai / Artilugios Zonai", "Materiales ancestrales"],
+          drops: [
+            { item: "Tela de Mineru (Zonai)", chance: "100% (1ª vez)" },
+            { item: "Cargas Zonai / Artilugios Zonai", chance: "~70%" },
+            { item: "Materiales ancestrales", chance: "~60%" }
+          ],
           note: "Uno de los mejores amiibo de TotK para conseguir artilugios Zonai."
         },
         botw: {
-          drops: ["Materiales y comida aleatoria"],
+          drops: [
+            { item: "Materiales y comida aleatoria", chance: "~85%" }
+          ],
           note: "Escaneo genérico en BotW."
         },
         ootr: {
-          drops: ["Bombas", "Jarras Mágicas", "Rupias"],
+          drops: [
+            { item: "Bombas", chance: "~40%" },
+            { item: "Jarras Mágicas", chance: "~35%" },
+            { item: "Rupias", chance: "~25%" }
+          ],
           note: "Consumibles diarios."
         }
       },
@@ -1039,15 +1441,22 @@
         accent: "#e6c15c",
         types: ["Máscara Retro", "Materiales/Consumibles"],
         totk: {
-          drops: ["Materiales, hierbas y flechas (compatible como Link)"],
+          drops: [
+            { item: "Materiales, hierbas y flechas (compatible como Link)", chance: "~85%" }
+          ],
           note: "En TotK y BotW entrega consumibles estándar."
         },
         botw: {
-          drops: ["Comida, hierbas y rupias aleatorias"],
+          drops: [
+            { item: "Comida, hierbas y rupias aleatorias", chance: "~85%" }
+          ],
           note: "Compatible como amiibo estándar."
         },
         ootr: {
-          drops: ["Máscara retro de Link niño (Cosmético Exclusivo)", "Palos Deku, Nueces Deku y Jarras Mágicas"],
+          drops: [
+            { item: "Máscara retro de Link niño (Cosmético Exclusivo)", chance: "100% (1ª vez)" },
+            { item: "Palos Deku, Nueces Deku y Jarras Mágicas", chance: "~85%" }
+          ],
           note: "Edición especial lanzada para Ocarina of Time Remake en Switch 2. Activa amiibo en Opciones → Menú de ítems → ZR."
         }
       },
@@ -1059,15 +1468,22 @@
         accent: "#e6c15c",
         types: ["Máscara Retro", "Materiales/Consumibles"],
         totk: {
-          drops: ["Flores, gemas y hierbas (compatible como Zelda)"],
+          drops: [
+            { item: "Flores, gemas y hierbas (compatible como Zelda)", chance: "~85%" }
+          ],
           note: "En TotK y BotW entrega consumibles estándar."
         },
         botw: {
-          drops: ["Plantas, hierbas y rupias aleatorias"],
+          drops: [
+            { item: "Plantas, hierbas y rupias aleatorias", chance: "~85%" }
+          ],
           note: "Compatible como amiibo estándar."
         },
         ootr: {
-          drops: ["Máscara retro de Zelda niña (Cosmético Exclusivo)", "Jarras Mágicas, Corazones y Nueces Deku"],
+          drops: [
+            { item: "Máscara retro de Zelda niña (Cosmético Exclusivo)", chance: "100% (1ª vez)" },
+            { item: "Jarras Mágicas, Corazones y Nueces Deku", chance: "~85%" }
+          ],
           note: "Edición especial lanzada para Ocarina of Time Remake en Switch 2. Activa amiibo en Opciones → Menú de ítems → ZR."
         }
       },
@@ -1079,15 +1495,23 @@
         accent: "#94a3b8",
         types: ["Materiales/Consumibles"],
         totk: {
-          drops: ["Carne, pescado, setas, hierbas y frutas aleatorias", "Sin cofre exclusivo"],
+          drops: [
+            { item: "Carne, pescado, setas, hierbas y frutas aleatorias", chance: "~95%" },
+            { item: "Sin cofre exclusivo", chance: "0%" }
+          ],
           note: "Excelente si tienes figuras de Mario, Animal Crossing, Metroid o Splatoon para conseguir ingredientes diarios."
         },
         botw: {
-          drops: ["Carne, pescado, setas, hierbas y frutas aleatorias", "Sin cofre exclusivo"],
+          drops: [
+            { item: "Carne, pescado, setas, hierbas y frutas aleatorias", chance: "~95%" },
+            { item: "Sin cofre exclusivo", chance: "0%" }
+          ],
           note: "Puedes escanear tantos distintos como quieras cada día."
         },
         ootr: {
-          drops: ["Consumibles menores aleatorios (Palos Deku, Nueces Deku, Rupias o Corazones)"],
+          drops: [
+            { item: "Consumibles menores aleatorios (Palos Deku, Nueces Deku, Rupias o Corazones)", chance: "~95%" }
+          ],
           note: "Útil como recarga rápida en mazmorras."
         }
       }
@@ -1098,8 +1522,6 @@
     let state = {
       game: "all",
       modalGame: "all",
-      figureZoom: 1,
-      figureTilt: 0,
       search: "",
       series: "all",
       type: "all",
@@ -1291,11 +1713,12 @@
         if (state.onlyFavorites && !state.favorites.has(item.id)) return false;
 
         if (q) {
+          const flattenDrops = (arr) => arr.map(d => typeof d === "string" ? d : `${d.item} ${d.chance}`).join(" ");
           const haystack = [
             item.name, item.series, ...item.types,
-            ...item.totk.drops, item.totk.note,
-            ...item.botw.drops, item.botw.note,
-            ...item.ootr.drops, item.ootr.note
+            flattenDrops(item.totk.drops), item.totk.note,
+            flattenDrops(item.botw.drops), item.botw.note,
+            flattenDrops(item.ootr.drops), item.ootr.note
           ].join(" ").toLowerCase();
           if (!haystack.includes(q)) return false;
         }
@@ -1303,14 +1726,19 @@
       });
     }
 
+    function formatDropEntry(entry) {
+      if (typeof entry === "string") return entry;
+      return `${entry.item} <span class="ml-1 rounded bg-slate-800/90 px-1.5 py-0.5 text-[10px] font-semibold text-triforce">${entry.chance}</span>`;
+    }
+
     function getPreviewDrops(item) {
-      if (state.game === "totk") return item.totk.drops.slice(0, 3);
-      if (state.game === "botw") return item.botw.drops.slice(0, 3);
-      if (state.game === "ootr") return item.ootr.drops.slice(0, 3);
+      if (state.game === "totk") return item.totk.drops.slice(0, 3).map(formatDropEntry);
+      if (state.game === "botw") return item.botw.drops.slice(0, 3).map(formatDropEntry);
+      if (state.game === "ootr") return item.ootr.drops.slice(0, 3).map(formatDropEntry);
       return [
-        `<span class="text-zonai font-medium">TotK:</span> ${item.totk.drops[0]}`,
-        `<span class="text-sheikah-cyan font-medium">BotW:</span> ${item.botw.drops[0]}`,
-        `<span class="text-triforce font-medium">OoT-R:</span> ${item.ootr.drops[0]}`
+        `<span class="text-zonai font-medium">TotK:</span> ${formatDropEntry(item.totk.drops[0])}`,
+        `<span class="text-sheikah-cyan font-medium">BotW:</span> ${formatDropEntry(item.botw.drops[0])}`,
+        `<span class="text-triforce font-medium">OoT-R:</span> ${formatDropEntry(item.ootr.drops[0])}`
       ];
     }
 
@@ -1403,20 +1831,6 @@
 
             <div class="mt-4 flex items-center justify-between border-t border-slate-800/70 pt-3 text-[11px]">
               <span class="font-medium text-slate-400 group-hover:text-zonai transition">Ver detalle →</span>
-              <div class="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  data-action="preview"
-                  data-id="${item.id}"
-                  class="rounded-md border border-zonai/40 bg-zonai/10 px-2 py-0.5 font-semibold text-zonai transition hover:bg-zonai/20"
-                  title="Abrir visor embebido de la figura"
-                >
-                  Ver figura
-                </button>
-                <span class="rounded-md bg-slate-800/80 px-2 py-0.5 text-slate-300">
-                  ${state.game === "totk" ? "TotK" : state.game === "botw" ? "BotW" : state.game === "ootr" ? "OoT-R" : "3 juegos"}
-                </span>
-              </div>
             </div>
           </article>
         `;
@@ -1429,14 +1843,11 @@
 
       if (!keepTab) {
         state.modalGame = state.game;
-        state.figureZoom = 1;
-        state.figureTilt = 0;
       }
 
       const isFav = state.favorites.has(item.id);
       const modalContent = document.getElementById("modalContent");
-      const thumbUrl = getAmiiboThumb(item, 360);
-      const hasRealPhoto = Boolean(realAmiiboImages[item.id]);
+      const thumbUrl = getAmiiboThumb(item, 160);
       const showTotk = state.modalGame === "all" || state.modalGame === "totk";
       const showBotw = state.modalGame === "all" || state.modalGame === "botw";
       const showOotr = state.modalGame === "all" || state.modalGame === "ootr";
@@ -1444,13 +1855,27 @@
 
       modalContent.innerHTML = `
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pr-10">
-          <div>
-            <span class="inline-block rounded-full border border-slate-700 bg-obsidian/80 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
-              ${item.series}
-            </span>
-            <h2 id="modalTitle" class="mt-1 font-display text-xl font-bold text-triforce sm:text-2xl">
-              ${item.name}
-            </h2>
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div
+              class="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border bg-obsidian p-1"
+              style="border-color: ${item.accent}66;"
+            >
+              <img
+                src="${thumbUrl}"
+                alt="${item.name}"
+                class="h-full w-full object-contain"
+                onerror="if(this.dataset.retried!=='1' && '${buildAmiiboRawImageUrl(item.id) || ""}'){this.dataset.retried='1';this.src='${buildAmiiboRawImageUrl(item.id) || ""}';}else{this.style.display='none'; if(this.nextElementSibling)this.nextElementSibling.style.display='flex';}"
+              />
+              <div class="hidden h-full w-full items-center justify-center text-2xl">${item.icon}</div>
+            </div>
+            <div class="min-w-0">
+              <span class="inline-block rounded-full border border-slate-700 bg-obsidian/80 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
+                ${item.series}
+              </span>
+              <h2 id="modalTitle" class="mt-1 truncate font-display text-xl font-bold text-triforce sm:text-2xl">
+                ${item.name}
+              </h2>
+            </div>
           </div>
 
           <button
@@ -1465,40 +1890,6 @@
           >
             ${isFav ? "★ En favoritos" : "☆ Marcar favorito"}
           </button>
-        </div>
-
-        <!-- Visor embebido del modelo real del amiibo -->
-        <div class="figure-stage rounded-2xl border border-slate-700/80 p-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800/80">
-            <div class="flex items-center gap-2 text-xs">
-              <span class="inline-block h-2 w-2 rounded-full ${hasRealPhoto ? "bg-zonai" : "bg-triforce"}"></span>
-              <span class="font-semibold text-slate-200">Visor de figura amiibo</span>
-              <span class="text-slate-400">(${hasRealPhoto ? "Foto oficial cargada" : "Respaldo local"})</span>
-            </div>
-            <div class="flex items-center gap-1.5 text-xs">
-              <button type="button" data-fig-action="tilt-left" data-id="${item.id}" class="rounded-lg border border-slate-700 bg-obsidian/80 px-2.5 py-1 text-slate-200 hover:border-zonai/60" title="Girar izquierda">↶</button>
-              <button type="button" data-fig-action="tilt-right" data-id="${item.id}" class="rounded-lg border border-slate-700 bg-obsidian/80 px-2.5 py-1 text-slate-200 hover:border-zonai/60" title="Girar derecha">↷</button>
-              <button type="button" data-fig-action="zoom-out" data-id="${item.id}" class="rounded-lg border border-slate-700 bg-obsidian/80 px-2.5 py-1 text-slate-200 hover:border-zonai/60" title="Alejar">−</button>
-              <button type="button" data-fig-action="zoom-in" data-id="${item.id}" class="rounded-lg border border-slate-700 bg-obsidian/80 px-2.5 py-1 text-slate-200 hover:border-zonai/60" title="Acercar">+</button>
-              <button type="button" data-fig-action="reset" data-id="${item.id}" class="rounded-lg border border-slate-700 bg-obsidian/80 px-2.5 py-1 text-slate-300 hover:border-triforce/60">Reset</button>
-            </div>
-          </div>
-
-          <div class="relative mt-4 flex h-56 sm:h-64 items-center justify-center overflow-hidden">
-            <img
-              src="${thumbUrl}"
-              alt="Figura amiibo ${item.name}"
-              class="relative z-10 max-h-48 sm:max-h-56 w-auto object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,0.75)] transition-transform duration-200"
-              style="transform: scale(${state.figureZoom}) rotate(${state.figureTilt}deg);"
-              onerror="if(this.dataset.retried!=='1' && '${buildAmiiboRawImageUrl(item.id) || ""}'){this.dataset.retried='1';this.src='${buildAmiiboRawImageUrl(item.id) || ""}';}else{this.style.display='none'; if(this.nextElementSibling)this.nextElementSibling.style.display='flex';}"
-            />
-            <div class="hidden relative z-10 h-44 w-56 flex-col items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-obsidian/85 p-4 text-center">
-              <span class="text-5xl">${item.icon}</span>
-              <span class="text-xs font-semibold text-slate-200">${item.name}</span>
-              <span class="text-[11px] text-slate-400">Imagen oficial no disponible sin conexión</span>
-            </div>
-            <div class="figure-pedestal pointer-events-none absolute bottom-2 h-10 w-48 rounded-full blur-sm"></div>
-          </div>
         </div>
 
         <div class="flex flex-wrap gap-1.5">
@@ -1535,7 +1926,7 @@
               <h3 class="font-display text-sm font-bold text-zonai">Tears of the Kingdom</h3>
             </div>
             <ul class="space-y-1.5 text-xs text-slate-200">
-              ${item.totk.drops.map(d => `<li class="flex gap-2"><span class="text-zonai">•</span><span>${d}</span></li>`).join("")}
+              ${item.totk.drops.map(d => `<li class="flex items-start justify-between gap-2"><span class="flex gap-2"><span class="text-zonai">•</span><span>${typeof d === "string" ? d : d.item}</span></span>${typeof d === "object" ? `<span class="shrink-0 rounded bg-zonai/15 px-1.5 py-0.5 text-[10px] font-semibold text-zonai">${d.chance}</span>` : ""}</li>`).join("")}
             </ul>
             <div class="rounded-xl border border-zonai/15 bg-zonai/5 p-2.5 text-[11px] leading-relaxed text-slate-300">
               <strong class="text-zonai">Nota:</strong> ${item.totk.note}
@@ -1548,7 +1939,7 @@
               <h3 class="font-display text-sm font-bold text-sheikah-cyan">Breath of the Wild</h3>
             </div>
             <ul class="space-y-1.5 text-xs text-slate-200">
-              ${item.botw.drops.map(d => `<li class="flex gap-2"><span class="text-sheikah-cyan">•</span><span>${d}</span></li>`).join("")}
+              ${item.botw.drops.map(d => `<li class="flex items-start justify-between gap-2"><span class="flex gap-2"><span class="text-sheikah-cyan">•</span><span>${typeof d === "string" ? d : d.item}</span></span>${typeof d === "object" ? `<span class="shrink-0 rounded bg-sheikah-cyan/15 px-1.5 py-0.5 text-[10px] font-semibold text-sheikah-cyan">${d.chance}</span>` : ""}</li>`).join("")}
             </ul>
             <div class="rounded-xl border border-sheikah-cyan/15 bg-sheikah-cyan/5 p-2.5 text-[11px] leading-relaxed text-slate-300">
               <strong class="text-sheikah-cyan">Nota:</strong> ${item.botw.note}
@@ -1561,7 +1952,7 @@
               <h3 class="font-display text-sm font-bold text-triforce">OoT Remake</h3>
             </div>
             <ul class="space-y-1.5 text-xs text-slate-200">
-              ${item.ootr.drops.map(d => `<li class="flex gap-2"><span class="text-triforce">•</span><span>${d}</span></li>`).join("")}
+              ${item.ootr.drops.map(d => `<li class="flex items-start justify-between gap-2"><span class="flex gap-2"><span class="text-triforce">•</span><span>${typeof d === "string" ? d : d.item}</span></span>${typeof d === "object" ? `<span class="shrink-0 rounded bg-triforce/15 px-1.5 py-0.5 text-[10px] font-semibold text-triforce">${d.chance}</span>` : ""}</li>`).join("")}
             </ul>
             <div class="rounded-xl border border-triforce/15 bg-triforce/5 p-2.5 text-[11px] leading-relaxed text-slate-300">
               <strong class="text-triforce">Nota:</strong> ${item.ootr.note}
@@ -1604,11 +1995,15 @@
       container.innerHTML = favItems.map(item => `
         <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-obsidian/75 p-3">
           <button type="button" data-fav-open="${item.id}" class="flex min-w-0 flex-1 items-center gap-3 text-left">
-            <img
-              src="${getAmiiboThumb(item, 80)}"
-              alt="${item.name}"
-              class="h-11 w-11 shrink-0 rounded-lg border border-slate-700 bg-sheikah object-contain p-0.5"
-            />
+            <div class="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-700 bg-sheikah p-0.5">
+              <img
+                src="${getAmiiboThumb(item, 80)}"
+                alt="${item.name}"
+                class="h-full w-full object-contain"
+                onerror="if(this.dataset.retried!=='1' && '${buildAmiiboRawImageUrl(item.id) || ""}'){this.dataset.retried='1';this.src='${buildAmiiboRawImageUrl(item.id) || ""}';}else{this.style.display='none'; if(this.nextElementSibling)this.nextElementSibling.style.display='flex';}"
+              />
+              <div class="hidden h-full w-full items-center justify-center text-lg">${item.icon}</div>
+            </div>
             <div class="min-w-0">
               <p class="truncate text-sm font-semibold text-slate-100">${item.name}</p>
               <p class="truncate text-[11px] text-slate-400">${item.series}</p>
@@ -1752,8 +2147,6 @@
           showToast(state.favorites.has(id) ? "Añadido a favoritos" : "Quitado de favoritos");
           saveState();
           renderGrid();
-        } else if (actionBtn.dataset.action === "preview") {
-          openModal(id);
         }
         return;
       }
@@ -1765,21 +2158,6 @@
     document.getElementById("closeModalBtn").addEventListener("click", closeModal);
     document.getElementById("detailModal").addEventListener("click", e => {
       if (e.target.id === "detailModal") closeModal();
-
-      const figBtn = e.target.closest("button[data-fig-action]");
-      if (figBtn) {
-        const action = figBtn.dataset.figAction;
-        if (action === "zoom-in") state.figureZoom = Math.min(1.6, +(state.figureZoom + 0.15).toFixed(2));
-        if (action === "zoom-out") state.figureZoom = Math.max(0.7, +(state.figureZoom - 0.15).toFixed(2));
-        if (action === "tilt-left") state.figureTilt = (state.figureTilt - 12) % 360;
-        if (action === "tilt-right") state.figureTilt = (state.figureTilt + 12) % 360;
-        if (action === "reset") {
-          state.figureZoom = 1;
-          state.figureTilt = 0;
-        }
-        openModal(figBtn.dataset.id, true);
-        return;
-      }
 
       const tabBtn = e.target.closest("button[data-modal-tab]");
       if (tabBtn) {
