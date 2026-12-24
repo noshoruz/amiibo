@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Interactiva Amiibo — The Legend of Zelda</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#e60012" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#070b14',
+            sheikah: '#0d1526',
+            panel: '#111c33',
+            triforce: '#e6c15c',
+            'triforce-dim': '#b89437',
+            zonai: '#2ee59d',
+            'sheikah-cyan': '#38bdf8',
+          },
+          boxShadow: {
+            glow: '0 0 24px rgba(46, 229, 157, 0.16)',
+            gold: '0 0 20px rgba(230, 193, 92, 0.2)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 5%, rgba(46, 229, 157, 0.09), transparent 35%),
+        radial-gradient(circle at 50% 100%, rgba(230, 193, 92, 0.06), transparent 45%),
+        #070b14;
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: linear-gradient(160deg, rgba(17, 28, 51, 0.88), rgba(10, 16, 30, 0.94));
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(8px);
+    }
+    .glass-card:hover {
+      border-color: rgba(46, 229, 157, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 0 20px rgba(46, 229, 157, 0.12);
+    }
+    .sheikah-border {
+      border-image: linear-gradient(90deg, rgba(230,193,92,0.5), rgba(46,229,157,0.5), rgba(56,189,248,0.5)) 1;
+    }
+    .badge-glow {
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #070b14; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #2ee59d66; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-card {
+      animation: fadeInUp 0.28s ease-out both;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal {
+      animation: modalIn 0.22s ease-out both;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, rgba(46, 229, 157, 0.18), rgba(56, 189, 248, 0.14));
+      border-color: rgba(46, 229, 157, 0.65) !important;
+      color: #f8fafc !important;
+      box-shadow: 0 0 16px rgba(46, 229, 157, 0.18);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-zonai/30 selection:text-white">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-obsidian/85 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div class="flex items-center gap-3">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-triforce/40 bg-gradient-to-br from-triforce/20 to-zonai/10 shadow-gold">
+            <svg viewBox="0 0 64 56" class="h-7 w-7 fill-triforce" aria-hidden="true">
+              <polygon points="32,2 47,28 17,28"></polygon>
+              <polygon points="16,30 31,54 1,54"></polygon>
+              <polygon points="48,30 63,54 33,54"></polygon>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-display text-lg font-bold tracking-wide text-triforce sm:text-xl">
+              Códice Amiibo de Hyrule
+            </h1>
+            <p class="text-xs text-slate-400">
+              TotK · BotW · Ocarina of Time Remake
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 rounded-xl border border-slate-700/70 bg-sheikah/80 px-3 py-1.5">
+            <span class="text-xs text-slate-400">Favoritos</span>
+            <span id="favoriteCount" class="text-sm font-bold text-triforce">0 / 0</span>
+            <div class="hidden h-1.5 w-16 overflow-hidden rounded-full bg-slate-800 sm:block">
+              <div id="favoriteBar" class="h-full bg-gradient-to-r from-triforce to-amber-300 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 space-y-6">
+
+    <!-- Game Selector Tabs -->
+    <section aria-label="Selector de juego">
+      <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        <button data-game="all" class="game-tab tab-active flex flex-col items-start rounded-2xl border border-slate-700/80 bg-sheikah/70 p-3 text-left transition hover:border-slate-500">
+          <div class="flex w-full items-center justify-between gap-2">
+            <span class="font-display text-sm font-bold sm:text-base">Todos</span>
+          </div>
+          <span class="mt-1 text-xs text-slate-400">Vista comparativa global</span>
+        </button>
+
+        <button data-game="totk" class="game-tab flex flex-col items-start rounded-2xl border border-slate-700/80 bg-sheikah/70 p-3 text-left text-slate-300 transition hover:border-zonai/50">
+          <div class="flex w-full items-center justify-between gap-2">
+            <span class="font-display text-sm font-bold sm:text-base">Tears of the Kingdom</span>
+          </div>
+          <span class="mt-1 text-xs text-slate-400">Telas de paravela y armas</span>
+        </button>
+
+        <button data-game="botw" class="game-tab flex flex-col items-start rounded-2xl border border-slate-700/80 bg-sheikah/70 p-3 text-left text-slate-300 transition hover:border-sheikah-cyan/50">
+          <div class="flex w-full items-center justify-between gap-2">
+            <span class="font-display text-sm font-bold sm:text-base">Breath of the Wild</span>
+          </div>
+          <span class="mt-1 text-xs text-slate-400">Cascos divinos y reliquias</span>
+        </button>
+
+        <button data-game="ootr" class="game-tab flex flex-col items-start rounded-2xl border border-slate-700/80 bg-sheikah/70 p-3 text-left text-slate-300 transition hover:border-triforce/50">
+          <div class="flex w-full items-center justify-between gap-2">
+            <span class="font-display text-sm font-bold sm:text-base">OoT Remake</span>
+          </div>
+          <span class="mt-1 text-xs text-slate-400">Máscaras retro y recursos</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Search, Filters & View Toggle -->
+    <section class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="grid grid-cols-1 gap-3 md:grid-cols-12">
+        <div class="relative md:col-span-5">
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Buscar amiibo o drop (ej: Epona, Biggoron, paravela, Vah Ruta, máscara)..."
+            class="w-full rounded-xl border border-slate-700/80 bg-obsidian/80 py-2.5 pl-10 pr-9 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-zonai/70 focus:ring-2 focus:ring-zonai/20"
+          />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white" aria-label="Limpiar búsqueda">✕</button>
+        </div>
+
+        <div class="md:col-span-4">
+          <select
+            id="seriesFilter"
+            class="w-full rounded-xl border border-slate-700/80 bg-obsidian/80 px-3 py-2.5 text-sm text-slate-200 outline-none transition focus:border-zonai/70"
+          >
+            <option value="all">Todas las series de amiibo</option>
+            <option value="Tears of the Kingdom">Serie Tears of the Kingdom</option>
+            <option value="Breath of the Wild">Serie Breath of the Wild</option>
+            <option value="30° Aniversario">Serie 30° Aniversario / Clásicos</option>
+            <option value="Super Smash Bros.">Serie Super Smash Bros.</option>
+            <option value="Ocarina of Time 2026/2027">Serie Ocarina of Time (2026/2027)</option>
+            <option value="Otros Zelda">Otros Serie Zelda</option>
+            <option value="No Zelda">Otros amiibo (No Zelda)</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-3">
+          <select
+            id="typeFilter"
+            class="w-full rounded-xl border border-slate-700/80 bg-obsidian/80 px-3 py-2.5 text-sm text-slate-200 outline-none transition focus:border-zonai/70"
+          >
+            <option value="all">Todos los tipos de drop</option>
+            <option value="Armadura/Atuendo">Armadura / Atuendo</option>
+            <option value="Arma Exclusiva">Arma Exclusiva</option>
+            <option value="Montura/Compañero">Montura / Compañero</option>
+            <option value="Tela de Paravela">Tela de Paravela</option>
+            <option value="Máscara Retro">Máscara Retro (OoT Remake)</option>
+            <option value="Materiales/Consumibles">Materiales / Consumibles</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span id="resultsCount" class="rounded-lg bg-slate-800/80 px-2.5 py-1 font-medium text-slate-300">Mostrando 0 amiibos</span>
+          <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-700/70 bg-obsidian/60 px-2.5 py-1 text-slate-300 transition hover:border-triforce/50">
+            <input id="onlyFavoritesToggle" type="checkbox" class="h-3.5 w-3.5 accent-amber-400" />
+            <span>Solo favoritos</span>
+          </label>
+        </div>
+
+        <button
+          id="toggleTipsBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-sheikah-cyan/40 bg-sheikah-cyan/10 px-3 py-1.5 text-xs font-semibold text-sheikah-cyan transition hover:bg-sheikah-cyan/20"
+        >
+          <span>💡</span> Consejos de Escaneo
+        </button>
+      </div>
+    </section>
+
+    <!-- Collapsible Tips Panel -->
+    <section id="tipsPanel" class="hidden glass-card rounded-2xl border-l-4 border-l-sheikah-cyan p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display text-base font-bold text-sheikah-cyan sm:text-lg">Reglas y Consejos de Escaneo por Juego</h2>
+        <button id="closeTipsBtn" type="button" class="text-sm text-slate-400 hover:text-white">Cerrar ✕</button>
+      </div>
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div class="rounded-xl border border-zonai/25 bg-obsidian/60 p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-zonai">Tears of the Kingdom</h3>
+          </div>
+          <ul class="space-y-1.5 text-xs leading-relaxed text-slate-300">
+            <li>• <strong>Frecuencia:</strong> 1 escaneo por amiibo cada día real.</li>
+            <li>• <strong>Telas de Paravela:</strong> Se desbloquean con los amiibo compatibles y se aplican en la tintorería de Hatelia.</li>
+            <li>• <strong>Límite de cofres / Ultramano:</strong> No satures el suelo; recoge los ítems o usa <em>Ultramano</em> si un cofre rueda por una pendiente.</li>
+            <li>• <strong>Epona:</strong> Aparece en la superficie (no en islas celestes ni subsuelo). Regístrala en un rancho para conservarla.</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-sheikah-cyan/25 bg-obsidian/60 p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-sheikah-cyan">Breath of the Wild</h3>
+          </div>
+          <ul class="space-y-1.5 text-xs leading-relaxed text-slate-300">
+            <li>• <strong>Etapas de desbloqueo:</strong>
+              <br>1) <em>Meseta de los Albores</em>: Drops básicos.
+              <br>2) <em>Con Paravela</em>: Armaduras y armas medias.
+              <br>3) <em>1ª Bestia Divina</em>: Armas legendarias y Cascos Divinos.</li>
+            <li>• <strong>Epona:</strong> Solo garantiza salir la 1ª vez que escaneas a Link (SSB/TP) tras obtener la Paravela.</li>
+            <li>• <strong>Link Lobo:</strong> Invócalo para que te ayude a cazar y luchar; sus corazones se guardan en la figura (desde Twilight Princess HD).</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-triforce/25 bg-obsidian/60 p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-triforce">Ocarina of Time Remake</h3>
+          </div>
+          <ul class="space-y-1.5 text-xs leading-relaxed text-slate-300">
+            <li>• <strong>Cómo activar:</strong> Menú de Pausa → <em>Opciones</em> → activar uso de amiibo. Luego abre el <em>Menú de ítems</em> y pulsa <strong>ZR</strong>.</li>
+            <li>• <strong>Máscaras Retro:</strong> Exclusivas de los nuevos amiibo 2026/2027 (Young Link y Young Zelda) — otorgan cosméticos retro.</li>
+            <li>• <strong>Escaneos diarios:</strong> Otros amiibo otorgan consumibles útiles como <em>Palos Deku, Nueces Deku, Bombas, Flechas y Jarras Mágicas</em>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards Grid -->
+    <section aria-label="Lista de amiibos">
+      <div id="amiiboGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+
+      <div id="emptyState" class="hidden glass-card rounded-2xl p-12 text-center">
+        <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full border border-slate-700 bg-obsidian text-2xl">🔍</div>
+        <h3 class="font-display text-lg font-bold text-slate-200">No se encontraron amiibos</h3>
+        <p class="mt-1 text-sm text-slate-400">Prueba ajustando la búsqueda o limpiando los filtros activos.</p>
+        <button id="resetFiltersBtn" type="button" class="mt-4 rounded-xl border border-zonai/50 bg-zonai/15 px-4 py-2 text-sm font-semibold text-zonai transition hover:bg-zonai/25">
+          Restablecer filtros
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-10 border-t border-slate-800/70 bg-obsidian/70 py-6 text-center text-xs text-slate-500">
+    <p>Códice Amiibo de Hyrule — Progreso guardado automáticamente en tu navegador (<span class="text-slate-400">localStorage</span>).</p>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="animate-modal glass-card relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-triforce/30 p-5 sm:p-7 shadow-2xl">
+      <button id="closeModalBtn" type="button" class="sticky float-right top-0 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 bg-obsidian/90 text-slate-300 transition hover:border-zonai hover:text-white" aria-label="Cerrar detalle">
+        ✕
+      </button>
+      <div id="modalContent" class="space-y-6"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-xl border border-zonai/40 bg-sheikah px-4 py-2.5 text-sm font-medium text-white opacity-0 shadow-glow transition-all duration-300">
+    Guardado
+  </div>
+
+  <script>
+    const AMIIBO_DATA = [
+      {
+        id: "ssb-link",
+        name: "Link (Super Smash Bros.)",
+        series: "Super Smash Bros.",
+        icon: "🗡️",
+        accent: "#38bdf8",
+        types: ["Armadura/Atuendo", "Montura/Compañero", "Tela de Paravela"],
+        totk: {
+          drops: ["Tela del Crepúsculo", "Epona (1ª vez en superficie)", "Set del Crepúsculo (Gorro, Túnica, Pantalón)", "Caballero / Mandobles y escudos"],
+          note: "Epona solo aparece si no la tienes ya registrada y escaneas en la superficie (no islas celestes ni subsuelo)."
+        },
+        botw: {
+          drops: ["Epona (1ª vez garantizada tras Paravela)", "Set del Crepúsculo", "Espada / Escudo de Caballero", "Flechas y minerales"],
+          note: "Tras la Meseta de los Albores, el primer escaneo invoca a Epona. Si la pierdes antes de registrarla, puedes intentar de nuevo."
+        },
+        ootr: {
+          drops: ["Palos Deku / Nueces Deku", "Bombas y Flechas", "Jarra Mágica / Rupias"],
+          note: "Activa el uso de amiibo en Opciones → Menú de ítems → ZR."
+        }
+      },
+      {
+        id: "ssb-toon-link",
+        name: "Toon Link (Super Smash Bros.)",
+        series: "Super Smash Bros.",
+        icon: "⛵",
+        accent: "#38bdf8",
+        types: ["Armadura/Atuendo", "Arma Exclusiva", "Tela de Paravela"],
+        totk: {
+          drops: ["Tela del Viento", "Bumerán del Viento", "Set del Viento (Gorro, Túnica, Pantalón)", "Pescado y plantas"],
+          note: "Las armas exclusivas y el atuendo se repiten ocasionalmente en cofres diarios."
+        },
+        botw: {
+          drops: ["Bumerán del Viento", "Set del Viento", "Pescados de Hyrule", "Espadas de viajero / soldado"],
+          note: "Requiere tener la Paravela y al menos 1 Bestia Divina para maximizar la probabilidad del Bumerán del Viento."
+        },
+        ootr: {
+          drops: ["Flechas / Bombas", "Nueces Deku", "Rupias"],
+          note: "Funciona como escaneo diario estándar en OoT Remake (Switch 2)."
+        }
+      },
+      {
+        id: "ssb-young-link",
+        name: "Young Link (Super Smash Bros.)",
+        series: "Super Smash Bros.",
+        icon: "🛡️",
+        accent: "#38bdf8",
+        types: ["Armadura/Atuendo", "Arma Exclusiva", "Tela de Paravela"],
+        totk: {
+          drops: ["Tela de la Fiera Deidad", "Espada de la Fiera Deidad", "Set de la Fiera Deidad (Gorro, Armadura, Pantalón)", "Materiales varios"],
+          note: "Equivalente en drops raros al amiibo de Link Majora's Mask."
+        },
+        botw: {
+          drops: ["Espada de la Fiera Deidad", "Set de la Fiera Deidad", "Mandobles y escudos", "Consumibles"],
+          note: "Desbloquea el set clásico de Termina tras avanzar en la historia (1ª Bestia Divina para la espada)."
+        },
+        ootr: {
+          drops: ["Palos Deku", "Nueces Deku", "Jarra Mágica"],
+          note: "Nota: La Máscara Retro exclusiva de OoT Remake requiere el nuevo amiibo Young Link (2026/2027)."
+        }
+      },
+      {
+        id: "ssb-zelda",
+        name: "Zelda (Super Smash Bros.)",
+        series: "Super Smash Bros.",
+        icon: "👑",
+        accent: "#e6c15c",
+        types: ["Arma Exclusiva", "Tela de Paravela", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela del Crepúsculo (Princesa)", "Arco del Crepúsculo", "Piedras preciosas (Zafiro, Rubí, Diamante)", "Hierbas y plantas"],
+          note: "El Arco del Crepúsculo dispara flechas con un alcance recto excelente."
+        },
+        botw: {
+          drops: ["Arco del Crepúsculo", "Piedras preciosas", "Plantas y flores", "Escudo real / Caballero"],
+          note: "El Arco del Crepúsculo solo aparece tras derrotar al menos a 1 Bestia Divina."
+        },
+        ootr: {
+          drops: ["Jarras Mágicas", "Corazones / Rupias", "Nueces Deku"],
+          note: "Escaneo diario de apoyo en OoT Remake."
+        }
+      },
+      {
+        id: "ssb-sheik",
+        name: "Sheik (Super Smash Bros.)",
+        series: "Super Smash Bros.",
+        icon: "🪕",
+        accent: "#38bdf8",
+        types: ["Armadura/Atuendo", "Arma Exclusiva", "Tela de Paravela"],
+        totk: {
+          drops: ["Tela de Sheik", "Máscara de Sheik", "Armas Sheikah (Sable, Guadaña)", "Setas y flechas"],
+          note: "La Máscara de Sheik aumenta el sigilo y combina con el set Sheikah."
+        },
+        botw: {
+          drops: ["Máscara de Sheik", "Armas Sheikah", "Flechas elementales", "Setas sigilosas"],
+          note: "Muy útil al inicio para conseguir armas de sigilo y hongos."
+        },
+        ootr: {
+          drops: ["Nueces Deku", "Palos Deku", "Jarra Mágica"],
+          note: "Ideal para reponer recursos antes de una mazmorra."
+        }
+      },
+      {
+        id: "ssb-ganondorf",
+        name: "Ganondorf (Super Smash Bros.)",
+        series: "Super Smash Bros.",
+        icon: "⚔️",
+        accent: "#f43f5e",
+        types: ["Arma Exclusiva", "Tela de Paravela", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela del Rey Demonio", "Espada de los Siete Sabios", "Mandobles de hierro y Gerudo", "Piedras preciosas y rupias"],
+          note: "La Espada de los Siete Sabios es una de las espadas a una mano más potentes en apariencia."
+        },
+        botw: {
+          drops: ["Espada de los Siete Sabios", "Rupias (hasta 100)", "Mandobles y mazas", "Gemas"],
+          note: "La espada exclusiva requiere haber completado al menos 1 Bestia Divina."
+        },
+        ootr: {
+          drops: ["Bombas", "Flechas", "Rupias"],
+          note: "Útil para rellenar explosivos antes de jefes."
+        }
+      },
+      {
+        id: "30-link-8bit",
+        name: "Link 8-Bit (The Legend of Zelda)",
+        series: "30° Aniversario",
+        icon: "👾",
+        accent: "#2ee59d",
+        types: ["Armadura/Atuendo", "Arma Exclusiva", "Tela de Paravela"],
+        totk: {
+          drops: ["Tela de los Píxeles", "Espada de los Píxeles (Clásica)", "Set del Héroe (8-Bit)", "Barriles de rupias"],
+          note: "Las rupias caen directamente del cielo junto al cofre."
+        },
+        botw: {
+          drops: ["Espada (Clásica)", "Set del Héroe (8-Bit)", "Barriles con rupias", "Escudos"],
+          note: "Un clásico favorito por sus barriles llenos de rupias."
+        },
+        ootr: {
+          drops: ["Rupias", "Palos Deku", "Corazones"],
+          note: "Consumibles diarios en Switch 2."
+        }
+      },
+      {
+        id: "30-link-oot",
+        name: "Link Ocarina of Time",
+        series: "30° Aniversario",
+        icon: "🎶",
+        accent: "#2ee59d",
+        types: ["Armadura/Atuendo", "Arma Exclusiva", "Tela de Paravela"],
+        totk: {
+          drops: ["Tela de la Lon Lon Ranch", "Espada de Biggoron", "Set del Tiempo (Gorro, Túnica, Pantalón)", "Carne de caza"],
+          note: "La Espada de Biggoron es un mandoble a dos manos de gran durabilidad."
+        },
+        botw: {
+          drops: ["Espada de Biggoron", "Set del Tiempo", "Carne y alimentos", "Armas de caballero"],
+          note: "Excelente fuente diaria de carne gourmet."
+        },
+        ootr: {
+          drops: ["Palos Deku / Nueces Deku", "Flechas", "Jarra Mágica"],
+          note: "Bonus diario en el remake de OoT (Switch 2)."
+        }
+      },
+      {
+        id: "30-link-mm",
+        name: "Link Majora's Mask",
+        series: "30° Aniversario",
+        icon: "🎭",
+        accent: "#a855f7",
+        types: ["Armadura/Atuendo", "Arma Exclusiva", "Tela de Paravela"],
+        totk: {
+          drops: ["Tela de Majora's Mask", "Espada de la Fiera Deidad", "Set de la Fiera Deidad", "Setas variadas"],
+          note: "Una de las telas de paravela más populares y vistosas del juego."
+        },
+        botw: {
+          drops: ["Espada de la Fiera Deidad", "Set de la Fiera Deidad", "Setas y flechas", "Armas de soldado/caballero"],
+          note: "El set aumenta el ataque al llevar las tres piezas equipadas."
+        },
+        ootr: {
+          drops: ["Nueces Deku", "Bombas", "Jarra Mágica"],
+          note: "Consumibles aleatorios diarios."
+        }
+      },
+      {
+        id: "30-link-tp",
+        name: "Link Twilight Princess",
+        series: "30° Aniversario",
+        icon: "🐺",
+        accent: "#e6c15c",
+        types: ["Armadura/Atuendo", "Montura/Compañero", "Tela de Paravela"],
+        totk: {
+          drops: ["Tela del Crepúsculo", "Epona (1ª vez en superficie)", "Set del Crepúsculo", "Armas y carne"],
+          note: "Comparte la invocación especial de Epona con Link (SSB)."
+        },
+        botw: {
+          drops: ["Epona (1ª vez)", "Set del Crepúsculo", "Armas de caballero", "Materiales"],
+          note: "Puedes registrar a Epona en cualquier rancho."
+        },
+        ootr: {
+          drops: ["Flechas", "Palos Deku", "Rupias"],
+          note: "Escaneo diario estándar."
+        }
+      },
+      {
+        id: "30-link-ss",
+        name: "Link Skyward Sword",
+        series: "30° Aniversario",
+        icon: "🦅",
+        accent: "#38bdf8",
+        types: ["Armadura/Atuendo", "Arma Exclusiva", "Tela de Paravela"],
+        totk: {
+          drops: ["Tela de la Diosa", "Espada Blanca de los Cielos", "Set de los Cielos", "Cajas de madera y flechas"],
+          note: "La Espada Blanca de los Cielos brilla con una estética icónica."
+        },
+        botw: {
+          drops: ["Espada Blanca de los Cielos", "Set de los Cielos", "Flechas y escudos", "Cajas de madera"],
+          note: "Gran opción para conseguir cajas con flechas."
+        },
+        ootr: {
+          drops: ["Flechas", "Jarra Mágica", "Rupias"],
+          note: "Consumibles aleatorios diarios."
+        }
+      },
+      {
+        id: "30-toon-link-ww",
+        name: "Toon Link (Wind Waker)",
+        series: "30° Aniversario",
+        icon: "🌊",
+        accent: "#38bdf8",
+        types: ["Armadura/Atuendo", "Arma Exclusiva", "Tela de Paravela"],
+        totk: {
+          drops: ["Tela del Viento", "Bumerán del Viento", "Set del Viento", "Pescados"],
+          note: "Ideal para abastecerse de pescado y obtener el Set del Viento."
+        },
+        botw: {
+          drops: ["Bumerán del Viento", "Set del Viento", "Pescados variados", "Armas de viajero"],
+          note: "Mismos drops principales que Toon Link (SSB)."
+        },
+        ootr: {
+          drops: ["Rupias", "Palos Deku", "Nueces Deku"],
+          note: "Escaneo diario estándar."
+        }
+      },
+      {
+        id: "30-toon-zelda-ww",
+        name: "Toon Zelda (Wind Waker)",
+        series: "30° Aniversario",
+        icon: "✨",
+        accent: "#e6c15c",
+        types: ["Arma Exclusiva", "Tela de Paravela", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela de la Princesa de Hyrule", "Escudo del Viento (del Héroe)", "Plantas y hierbas", "Piedras preciosas"],
+          note: "El Escudo del Viento tiene un diseño clásico muy elegante."
+        },
+        botw: {
+          drops: ["Escudo del Héroe", "Piedras preciosas", "Plantas", "Armas reales"],
+          note: "Excelente para recolectar gemas y venderlas por rupias."
+        },
+        ootr: {
+          drops: ["Jarras Mágicas", "Corazones", "Rupias"],
+          note: "Apoyo diario de magia y salud."
+        }
+      },
+      {
+        id: "other-wolf-link",
+        name: "Link Lobo (Wolf Link)",
+        series: "Otros Zelda",
+        icon: "🐾",
+        accent: "#2ee59d",
+        types: ["Montura/Compañero", "Tela de Paravela", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela del Espejo del Crepúsculo", "Mucha carne de caza (Normal, Primera, Gourmet)", "Sin invocación de lobo"],
+          note: "A diferencia de BotW, en TotK no invoca a Link Lobo como compañero; en su lugar da una gran cantidad de carne."
+        },
+        botw: {
+          drops: ["Compañero Link Lobo (lucha y caza)", "Te guía hacia cofres/santuarios con el Sensor Sheikah"],
+          note: "Usa los corazones guardados en el amiibo (3 por defecto, hasta 20 desde Twilight Princess HD)."
+        },
+        ootr: {
+          drops: ["Corazones", "Rupias", "Palos Deku"],
+          note: "Consumibles diarios."
+        }
+      },
+      {
+        id: "other-links-awakening",
+        name: "Link (Link's Awakening)",
+        series: "Otros Zelda",
+        icon: "🏝️",
+        accent: "#e6c15c",
+        types: ["Armadura/Atuendo", "Tela de Paravela"],
+        totk: {
+          drops: ["Tela de la Isla Koholint", "Set del Despertar (Máscara, Túnica, Pantalón)", "Frutas y recursos"],
+          note: "La cabeza estilo juguete del Set del Despertar es una de las más divertidas del juego."
+        },
+        botw: {
+          drops: ["Materiales y comida aleatoria (sin atuendo exclusivo en BotW)", "Cofre con arma estándar o rupias"],
+          note: "Al salir después de BotW, su drop exclusivo se estrenó en TotK."
+        },
+        ootr: {
+          drops: ["Palos Deku", "Nueces Deku", "Corazones"],
+          note: "Escaneo diario estándar."
+        }
+      },
+      {
+        id: "other-zelda-loftwing",
+        name: "Zelda y Pelícaro (Loftwing)",
+        series: "Otros Zelda",
+        icon: "🕊️",
+        accent: "#38bdf8",
+        types: ["Tela de Paravela", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela de la Diosa (Alada)", "Plantas, flores y gemas", "Armas de buena calidad"],
+          note: "Combina muy bien con el Set de los Cielos."
+        },
+        botw: {
+          drops: ["Comida, hierbas y cofre estándar (sin drop exclusivo en BotW)"],
+          note: "Su tela exclusiva es propia de Tears of the Kingdom."
+        },
+        ootr: {
+          drops: ["Jarras Mágicas", "Flechas", "Rupias"],
+          note: "Consumibles diarios."
+        }
+      },
+      {
+        id: "botw-link-archer",
+        name: "Link Arquero",
+        series: "Breath of the Wild",
+        icon: "🏹",
+        accent: "#38bdf8",
+        types: ["Arma Exclusiva", "Tela de Paravela", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela de los Recuerdos", "Arcos (Soldado, Caballero, Real)", "Carne, pescado y flechas"],
+          note: "Muy útil para mantener un buen stock de arcos y flechas."
+        },
+        botw: {
+          drops: ["Arcos variados", "Flechas elementales", "Carne y pescado"],
+          note: "Ideal al principio para no quedarse sin flechas."
+        },
+        ootr: {
+          drops: ["Flechas", "Palos Deku", "Rupias"],
+          note: "Excelente si necesitas flechas rápidas."
+        }
+      },
+      {
+        id: "botw-link-rider",
+        name: "Link Jinete",
+        series: "Breath of the Wild",
+        icon: "🐎",
+        accent: "#38bdf8",
+        types: ["Armadura/Atuendo", "Tela de Paravela", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela del Viajero (Hylian)", "Mandobles y lanzas de viajero/soldado", "Setas variadas"],
+          note: "La Silla y Brida de Viajero no están en este amiibo en TotK; se sustituyen por tela y armas."
+        },
+        botw: {
+          drops: ["Silla del Viajero y Brida del Viajero (para caballos)", "Armas de viajero/soldado", "Setas"],
+          note: "Uno de los sets estéticos más clásicos para tu montura."
+        },
+        ootr: {
+          drops: ["Palos Deku", "Nueces Deku", "Rupias"],
+          note: "Escaneo diario estándar."
+        }
+      },
+      {
+        id: "botw-zelda",
+        name: "Zelda (Breath of the Wild)",
+        series: "Breath of the Wild",
+        icon: "🌺",
+        accent: "#e6c15c",
+        types: ["Tela de Paravela", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela de la Familia Real", "Escudos reales", "Plantas y gemas"],
+          note: "Aporta muy buenos escudos de metal."
+        },
+        botw: {
+          drops: ["Escudo de la Familia Real / Escudo de Caballero", "Plantas y flores", "Piedras preciosas"],
+          note: "Útil para obtener escudos resistentes en el juego base."
+        },
+        ootr: {
+          drops: ["Jarras Mágicas", "Corazones", "Nueces Deku"],
+          note: "Apoyo diario de magia."
+        }
+      },
+      {
+        id: "botw-guardian",
+        name: "Guardián",
+        series: "Breath of the Wild",
+        icon: "👁️",
+        accent: "#f43f5e",
+        types: ["Tela de Paravela", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela Sheikah Ancestral", "Cajas de metal", "Armas y materiales de buena calidad"],
+          note: "Las armas ancestrales no regresan en TotK, pero la tela es espectacular."
+        },
+        botw: {
+          drops: ["Núcleo Ancestral / Núcleo Gigante", "Engranajes, ejes y tornillos ancestrales", "Armas ancestrales"],
+          note: "El mejor amiibo para farmear materiales de armadura ancestral."
+        },
+        ootr: {
+          drops: ["Bombas", "Flechas", "Rupias"],
+          note: "Consumibles diarios."
+        }
+      },
+      {
+        id: "botw-bokoblin",
+        name: "Bokoblin",
+        series: "Breath of the Wild",
+        icon: "🦴",
+        accent: "#f97316",
+        types: ["Tela de Paravela", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela de Bokoblin", "Carne de caza", "Armas Boko y cuernos"],
+          note: "Muy práctico para materiales de combinación básica."
+        },
+        botw: {
+          drops: ["Armas de Bokoblin", "Carne", "Materiales de monstruo"],
+          note: "Útil al comienzo de la aventura."
+        },
+        ootr: {
+          drops: ["Bombas", "Palos Deku", "Nueces Deku"],
+          note: "Consumibles aleatorios."
+        }
+      },
+      {
+        id: "botw-mipha",
+        name: "Mipha (Elegida Zora)",
+        series: "Breath of the Wild",
+        icon: "💧",
+        accent: "#38bdf8",
+        types: ["Armadura/Atuendo", "Tela de Paravela", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela Zora", "Lanzas Zora", "Pescados y gemas"],
+          note: "El Casco Divino de Vah Ruta se obtiene explorando Hyrule en TotK."
+        },
+        botw: {
+          drops: ["Casco Divino de Vah Ruta (tras Bestia Divina)", "Armas Zora", "Pescados y flechas"],
+          note: "Aumenta la velocidad de nado y muestra la vida de los enemigos."
+        },
+        ootr: {
+          drops: ["Jarras Mágicas", "Corazones", "Flechas"],
+          note: "Consumibles diarios."
+        }
+      },
+      {
+        id: "botw-daruk",
+        name: "Daruk (Elegido Goron)",
+        series: "Breath of the Wild",
+        icon: "🔥",
+        accent: "#f97316",
+        types: ["Armadura/Atuendo", "Tela de Paravela", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela Goron", "Machacarocas / Armas Goron", "Minerales y piedras preciosas"],
+          note: "Excelente para recolectar gemas cada día."
+        },
+        botw: {
+          drops: ["Casco Divino de Vah Rudania (tras Bestia Divina)", "Armas Goron", "Minerales"],
+          note: "Otorga resistencia al fuego."
+        },
+        ootr: {
+          drops: ["Bombas", "Rupias", "Corazones"],
+          note: "Consumibles diarios."
+        }
+      },
+      {
+        id: "botw-revali",
+        name: "Revali (Elegido Orni)",
+        series: "Breath of the Wild",
+        icon: "🌪️",
+        accent: "#2ee59d",
+        types: ["Armadura/Atuendo", "Tela de Paravela", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela Orni", "Arcos Orni", "Plantas y flechas"],
+          note: "Gran fuente de arcos de precisión."
+        },
+        botw: {
+          drops: ["Casco Divino de Vah Medoh (tras Bestia Divina)", "Arcos Orni", "Flechas"],
+          note: "Protege contra el frío."
+        },
+        ootr: {
+          drops: ["Flechas", "Palos Deku", "Nueces Deku"],
+          note: "Consumibles diarios."
+        }
+      },
+      {
+        id: "botw-urbosa",
+        name: "Urbosa (Elegida Gerudo)",
+        series: "Breath of the Wild",
+        icon: "⚡",
+        accent: "#e6c15c",
+        types: ["Armadura/Atuendo", "Tela de Paravela", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela Gerudo", "Cimitarras y escudos Gerudo", "Carne y frutas del desierto"],
+          note: "Las armas Gerudo duplican el poder del material combinado."
+        },
+        botw: {
+          drops: ["Casco Divino de Vah Naboris (tras Bestia Divina)", "Armas Gerudo", "Frutas y carne"],
+          note: "Otorga resistencia a la electricidad."
+        },
+        ootr: {
+          drops: ["Jarras Mágicas", "Bombas", "Rupias"],
+          note: "Consumibles diarios."
+        }
+      },
+      {
+        id: "totk-link",
+        name: "Link (Tears of the Kingdom)",
+        series: "Tears of the Kingdom",
+        icon: "🖐️",
+        accent: "#2ee59d",
+        types: ["Tela de Paravela", "Arma Exclusiva", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela del Elegido", "Espadas, lanzas y mandobles de buena calidad", "Setas y frutas de cielo"],
+          note: "La tela exclusiva luce el emblema del nuevo brazo Zonai."
+        },
+        botw: {
+          drops: ["Armas estándar y comida aleatoria (sin drop exclusivo en BotW)"],
+          note: "Compatible como amiibo genérico de Zelda."
+        },
+        ootr: {
+          drops: ["Palos Deku", "Nueces Deku", "Flechas"],
+          note: "Consumibles diarios."
+        }
+      },
+      {
+        id: "totk-zelda",
+        name: "Zelda (Tears of the Kingdom)",
+        series: "Tears of the Kingdom",
+        icon: "✨",
+        accent: "#e6c15c",
+        types: ["Tela de Paravela", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela de la Princesa Zelda", "Gemas y flores", "Escudos y armas"],
+          note: "Una de las telas más detalladas y elegantes del juego."
+        },
+        botw: {
+          drops: ["Plantas, flores y gemas aleatorias"],
+          note: "Compatible como amiibo estándar."
+        },
+        ootr: {
+          drops: ["Jarras Mágicas", "Corazones", "Rupias"],
+          note: "Consumibles diarios."
+        }
+      },
+      {
+        id: "totk-ganondorf",
+        name: "Ganondorf (Tears of the Kingdom)",
+        series: "Tears of the Kingdom",
+        icon: "👹",
+        accent: "#f43f5e",
+        types: ["Tela de Paravela", "Arma Exclusiva", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela del Rey Demonio (TotK)", "Armas Gerudo / Sombrías", "Carne y minerales raros"],
+          note: "Diseñada con la estética oscura del Rey Demonio de TotK."
+        },
+        botw: {
+          drops: ["Armas estándar, carne y rupias aleatorias"],
+          note: "Compatible como amiibo estándar."
+        },
+        ootr: {
+          drops: ["Bombas", "Flechas", "Rupias"],
+          note: "Consumibles diarios."
+        }
+      },
+      {
+        id: "totk-tulin",
+        name: "Tulin / Tureli (Sabio del Viento)",
+        series: "Tears of the Kingdom",
+        icon: "🪶",
+        accent: "#2ee59d",
+        types: ["Tela de Paravela", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela de Tulin", "Arcos Orni y flechas", "Materiales de viento/caza"],
+          note: "Ideal para acompañar al Sabio del Viento en tu equipo."
+        },
+        botw: {
+          drops: ["Materiales y comida aleatoria"],
+          note: "Escaneo genérico en BotW."
+        },
+        ootr: {
+          drops: ["Flechas", "Palos Deku", "Nueces Deku"],
+          note: "Consumibles diarios."
+        }
+      },
+      {
+        id: "totk-yunobo",
+        name: "Yunobo (Sabio del Fuego)",
+        series: "Tears of the Kingdom",
+        icon: "🪨",
+        accent: "#f97316",
+        types: ["Tela de Paravela", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela de Yunobo", "Armas Goron y minerales", "Piedras preciosas"],
+          note: "Excelente aporte diario de minerales."
+        },
+        botw: {
+          drops: ["Materiales y comida aleatoria"],
+          note: "Escaneo genérico en BotW."
+        },
+        ootr: {
+          drops: ["Bombas", "Rupias", "Corazones"],
+          note: "Consumibles diarios."
+        }
+      },
+      {
+        id: "totk-sidon",
+        name: "Sidon (Sabio del Agua)",
+        series: "Tears of the Kingdom",
+        icon: "🔱",
+        accent: "#38bdf8",
+        types: ["Tela de Paravela", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela de Sidon", "Lanzas Zora", "Pescado y gemas"],
+          note: "Gran opción para conseguir escamas y armas Zora."
+        },
+        botw: {
+          drops: ["Materiales y comida aleatoria"],
+          note: "Escaneo genérico en BotW."
+        },
+        ootr: {
+          drops: ["Jarras Mágicas", "Corazones", "Rupias"],
+          note: "Consumibles diarios."
+        }
+      },
+      {
+        id: "totk-riju",
+        name: "Riju (Sabia del Trueno)",
+        series: "Tears of the Kingdom",
+        icon: "⚡",
+        accent: "#e6c15c",
+        types: ["Tela de Paravela", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela de Riju", "Armas Gerudo", "Frutas del desierto y gemas"],
+          note: "Complemento perfecto para tu equipamiento del desierto."
+        },
+        botw: {
+          drops: ["Materiales y comida aleatoria"],
+          note: "Escaneo genérico en BotW."
+        },
+        ootr: {
+          drops: ["Jarras Mágicas", "Flechas", "Bombas"],
+          note: "Consumibles diarios."
+        }
+      },
+      {
+        id: "totk-mineru",
+        name: "Gólem de Mineru (Sabia del Espíritu)",
+        series: "Tears of the Kingdom",
+        icon: "🤖",
+        accent: "#a855f7",
+        types: ["Tela de Paravela", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Tela de Mineru (Zonai)", "Cargas Zonai / Artilugios Zonai", "Materiales ancestrales"],
+          note: "Uno de los mejores amiibo de TotK para conseguir artilugios Zonai."
+        },
+        botw: {
+          drops: ["Materiales y comida aleatoria"],
+          note: "Escaneo genérico en BotW."
+        },
+        ootr: {
+          drops: ["Bombas", "Jarras Mágicas", "Rupias"],
+          note: "Consumibles diarios."
+        }
+      },
+      {
+        id: "ootr-young-link",
+        name: "Young Link (OoT Remake 2026/2027)",
+        series: "Ocarina of Time 2026/2027",
+        icon: "🟢",
+        accent: "#e6c15c",
+        types: ["Máscara Retro", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Materiales, hierbas y flechas (compatible como Link)"],
+          note: "En TotK y BotW entrega consumibles estándar."
+        },
+        botw: {
+          drops: ["Comida, hierbas y rupias aleatorias"],
+          note: "Compatible como amiibo estándar."
+        },
+        ootr: {
+          drops: ["Máscara retro de Link niño (Cosmético Exclusivo)", "Palos Deku, Nueces Deku y Jarras Mágicas"],
+          note: "Edición especial lanzada para Ocarina of Time Remake en Switch 2. Activa amiibo en Opciones → Menú de ítems → ZR."
+        }
+      },
+      {
+        id: "ootr-young-zelda",
+        name: "Young Zelda (OoT Remake 2026/2027)",
+        series: "Ocarina of Time 2026/2027",
+        icon: "🌸",
+        accent: "#e6c15c",
+        types: ["Máscara Retro", "Materiales/Consumibles"],
+        totk: {
+          drops: ["Flores, gemas y hierbas (compatible como Zelda)"],
+          note: "En TotK y BotW entrega consumibles estándar."
+        },
+        botw: {
+          drops: ["Plantas, hierbas y rupias aleatorias"],
+          note: "Compatible como amiibo estándar."
+        },
+        ootr: {
+          drops: ["Máscara retro de Zelda niña (Cosmético Exclusivo)", "Jarras Mágicas, Corazones y Nueces Deku"],
+          note: "Edición especial lanzada para Ocarina of Time Remake en Switch 2. Activa amiibo en Opciones → Menú de ítems → ZR."
+        }
+      },
+      {
+        id: "non-zelda-any",
+        name: "Cualquier otro amiibo (No Zelda)",
+        series: "No Zelda",
+        icon: "🎲",
+        accent: "#94a3b8",
+        types: ["Materiales/Consumibles"],
+        totk: {
+          drops: ["Carne, pescado, setas, hierbas y frutas aleatorias", "Sin cofre exclusivo"],
+          note: "Excelente si tienes figuras de Mario, Animal Crossing, Metroid o Splatoon para conseguir ingredientes diarios."
+        },
+        botw: {
+          drops: ["Carne, pescado, setas, hierbas y frutas aleatorias", "Sin cofre exclusivo"],
+          note: "Puedes escanear tantos distintos como quieras cada día."
+        },
+        ootr: {
+          drops: ["Consumibles menores aleatorios (Palos Deku, Nueces Deku, Rupias o Corazones)"],
+          note: "Útil como recarga rápida en mazmorras."
+        }
+      }
+    ];
+
+    const STORAGE_KEY_FAVORITES = "zelda_amiibo_favorites_v1";
+
+    let state = {
+      game: "all",
+      modalGame: "all",
+      search: "",
+      series: "all",
+      type: "all",
+      onlyFavorites: false,
+      favorites: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_FAVORITES) || "[]"))
+    };
+
+    // Caché en memoria con las URLs de fotos reales desde AmiiboAPI
+    const realAmiiboImages = {};
+
+    const AMIIBO_API_MATCHERS = {
+      "ssb-link": (a) => a.amiiboSeries.includes("Smash") && a.name === "Link",
+      "ssb-toon-link": (a) => a.amiiboSeries.includes("Smash") && a.name === "Toon Link",
+      "ssb-young-link": (a) => a.amiiboSeries.includes("Smash") && a.name === "Young Link",
+      "ssb-zelda": (a) => a.amiiboSeries.includes("Smash") && a.name === "Zelda",
+      "ssb-sheik": (a) => a.amiiboSeries.includes("Smash") && a.name === "Sheik",
+      "ssb-ganondorf": (a) => a.amiiboSeries.includes("Smash") && a.name === "Ganondorf",
+      "30-link-8bit": (a) => a.name.toLowerCase().includes("8-bit") || a.name.toLowerCase().includes("the legend of zelda"),
+      "30-link-oot": (a) => a.name.toLowerCase().includes("ocarina of time"),
+      "30-link-mm": (a) => a.name.toLowerCase().includes("majora"),
+      "30-link-tp": (a) => a.name.toLowerCase().includes("twilight princess") && a.character === "Link",
+      "30-link-ss": (a) => a.name.toLowerCase().includes("skyward sword"),
+      "30-toon-link-ww": (a) => a.name.toLowerCase().includes("toon link") && a.amiiboSeries.includes("Zelda"),
+      "30-toon-zelda-ww": (a) => a.name.toLowerCase().includes("toon zelda"),
+      "other-wolf-link": (a) => a.name.toLowerCase().includes("wolf link"),
+      "other-links-awakening": (a) => a.name.toLowerCase().includes("awakening"),
+      "other-zelda-loftwing": (a) => a.name.toLowerCase().includes("loftwing"),
+      "botw-link-archer": (a) => a.name.toLowerCase().includes("archer"),
+      "botw-link-rider": (a) => a.name.toLowerCase().includes("rider"),
+      "botw-zelda": (a) => a.amiiboSeries.includes("Zelda") && a.name === "Zelda",
+      "botw-guardian": (a) => a.name.toLowerCase().includes("guardian"),
+      "botw-bokoblin": (a) => a.name.toLowerCase().includes("bokoblin"),
+      "botw-mipha": (a) => a.name.toLowerCase().includes("mipha"),
+      "botw-daruk": (a) => a.name.toLowerCase().includes("daruk"),
+      "botw-revali": (a) => a.name.toLowerCase().includes("revali"),
+      "botw-urbosa": (a) => a.name.toLowerCase().includes("urbosa"),
+      "totk-link": (a) => a.name.toLowerCase().includes("tears of the kingdom") && a.character === "Link",
+      "totk-zelda": (a) => a.name.toLowerCase().includes("tears of the kingdom") && a.character === "Zelda",
+      "totk-ganondorf": (a) => a.name.toLowerCase().includes("tears of the kingdom") && a.character === "Ganondorf",
+      "totk-tulin": (a) => a.name.toLowerCase().includes("tulin"),
+      "totk-yunobo": (a) => a.name.toLowerCase().includes("yunobo"),
+      "totk-sidon": (a) => a.name.toLowerCase().includes("sidon"),
+      "totk-riju": (a) => a.name.toLowerCase().includes("riju"),
+      "totk-mineru": (a) => a.name.toLowerCase().includes("mineru")
+    };
+
+    async function loadRealAmiiboImages() {
+      try {
+        const res = await fetch("https://www.amiiboapi.com/api/amiibo/");
+        if (!res.ok) return;
+        const data = await res.json();
+        const list = (data.amiibo || []).filter(
+          (a) => a.gameSeries === "The Legend of Zelda" || a.amiiboSeries === "Legend Of Zelda"
+        );
+
+        for (const [id, matcher] of Object.entries(AMIIBO_API_MATCHERS)) {
+          const found = list.find(matcher);
+          if (found && found.image) {
+            realAmiiboImages[id] = found.image;
+          }
+        }
+        renderGrid();
+      } catch (e) {
+        console.warn("No se pudieron cargar imágenes desde AmiiboAPI:", e);
+      }
+    }
+
+    function getAmiiboThumb(item, size = 160) {
+      if (realAmiiboImages[item.id]) {
+        return realAmiiboImages[item.id];
+      }
+      const accent = item.accent || "#38bdf8";
+      const initials = item.name
+        .split("(")[0]
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map(w => w[0])
+        .join("")
+        .toUpperCase();
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 120 120">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="100%" stop-color="${accent}" stop-opacity="0.35"/>
+            </linearGradient>
+          </defs>
+          <rect width="120" height="120" rx="22" fill="url(#g)"/>
+          <circle cx="60" cy="52" r="30" fill="#070b14" fill-opacity="0.55" stroke="${accent}" stroke-width="2" stroke-opacity="0.65"/>
+          <text x="60" y="64" font-size="34" text-anchor="middle" dominant-baseline="middle">${item.icon}</text>
+          <text x="60" y="99" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="${accent}" text-anchor="middle" letter-spacing="1.5">${initials}</text>
+        </svg>
+      `.trim();
+
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY_FAVORITES, JSON.stringify([...state.favorites]));
+      updateCounters();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 1800);
+    }
+
+    function updateCounters() {
+      const total = AMIIBO_DATA.length;
+      const favCount = state.favorites.size;
+      document.getElementById("favoriteCount").textContent = `${favCount} / ${total}`;
+      document.getElementById("favoriteBar").style.width = `${Math.round((favCount / total) * 100)}%`;
+    }
+
+    function getFilteredAmiibos() {
+      const q = state.search.trim().toLowerCase();
+      return AMIIBO_DATA.filter(item => {
+        if (state.series !== "all" && item.series !== state.series) return false;
+        if (state.type !== "all" && !item.types.includes(state.type)) return false;
+        if (state.onlyFavorites && !state.favorites.has(item.id)) return false;
+
+        if (q) {
+          const haystack = [
+            item.name, item.series, ...item.types,
+            ...item.totk.drops, item.totk.note,
+            ...item.botw.drops, item.botw.note,
+            ...item.ootr.drops, item.ootr.note
+          ].join(" ").toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function getPreviewDrops(item) {
+      if (state.game === "totk") return item.totk.drops.slice(0, 3);
+      if (state.game === "botw") return item.botw.drops.slice(0, 3);
+      if (state.game === "ootr") return item.ootr.drops.slice(0, 3);
+      return [
+        `<span class="text-zonai font-medium">TotK:</span> ${item.totk.drops[0]}`,
+        `<span class="text-sheikah-cyan font-medium">BotW:</span> ${item.botw.drops[0]}`,
+        `<span class="text-triforce font-medium">OoT-R:</span> ${item.ootr.drops[0]}`
+      ];
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("amiiboGrid");
+      const emptyState = document.getElementById("emptyState");
+      const list = getFilteredAmiibos();
+
+      document.getElementById("resultsCount").textContent = `Mostrando ${list.length} amiibo${list.length === 1 ? "" : "s"}`;
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = list.map((item, idx) => {
+        const isFav = state.favorites.has(item.id);
+        const drops = getPreviewDrops(item);
+        const thumbUrl = getAmiiboThumb(item, 140);
+
+        return `
+          <article
+            class="animate-card glass-card group relative flex flex-col rounded-2xl p-4 transition duration-200 cursor-pointer"
+            style="animation-delay: ${Math.min(idx * 25, 220)}ms"
+            data-id="${item.id}"
+          >
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div
+                  class="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border bg-obsidian shadow-inner p-0.5"
+                  style="border-color: ${item.accent}66;"
+                >
+                  <img
+                    src="${thumbUrl}"
+                    alt="${item.name}"
+                    loading="lazy"
+                    class="h-full w-full object-contain transition duration-300 group-hover:scale-110"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="hidden h-full w-full items-center justify-center text-2xl">${item.icon}</div>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="truncate font-semibold text-slate-100 group-hover:text-zonai transition" title="${item.name}">
+                    ${item.name}
+                  </h3>
+                  <p class="truncate text-[11px] font-medium text-slate-400">${item.series}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                data-action="favorite"
+                data-id="${item.id}"
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-sm transition ${
+                  isFav
+                    ? "border-triforce bg-triforce/20 text-triforce"
+                    : "border-slate-700/80 bg-obsidian/70 text-slate-400 hover:border-triforce/60 hover:text-triforce"
+                }"
+                aria-label="${isFav ? "Quitar de favoritos" : "Añadir a favoritos"}"
+                title="${isFav ? "Quitar de favoritos" : "Añadir a favoritos"}"
+              >
+                ${isFav ? "★" : "☆"}
+              </button>
+            </div>
+
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              ${item.types.slice(0, 2).map(t => `<span class="rounded-md border border-slate-700/70 bg-obsidian/70 px-2 py-0.5 text-[10px] text-slate-300">${t}</span>`).join("")}
+            </div>
+
+            <ul class="mt-3 flex-1 space-y-1.5 border-t border-slate-800/80 pt-3 text-xs text-slate-300">
+              ${drops.map(d => `<li class="flex gap-1.5 leading-snug"><span class="text-zonai shrink-0">•</span><span class="line-clamp-2">${d}</span></li>`).join("")}
+            </ul>
+
+            <div class="mt-4 flex items-center justify-between border-t border-slate-800/70 pt-3 text-[11px]">
+              <span class="font-medium text-slate-400 group-hover:text-zonai transition">Ver detalle →</span>
+              <span class="rounded-md bg-slate-800/80 px-2 py-0.5 text-slate-300">
+                ${state.game === "totk" ? "TotK" : state.game === "botw" ? "BotW" : state.game === "ootr" ? "OoT-R" : "3 juegos"}
+              </span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openModal(id, keepTab = false) {
+      const item = AMIIBO_DATA.find(a => a.id === id);
+      if (!item) return;
+
+      if (!keepTab) {
+        state.modalGame = state.game;
+      }
+
+      const isFav = state.favorites.has(item.id);
+      const modalContent = document.getElementById("modalContent");
+      const thumbUrl = getAmiiboThumb(item, 240);
+      const showTotk = state.modalGame === "all" || state.modalGame === "totk";
+      const showBotw = state.modalGame === "all" || state.modalGame === "botw";
+      const showOotr = state.modalGame === "all" || state.modalGame === "ootr";
+      const gridCols = state.modalGame === "all" ? "md:grid-cols-3" : "md:grid-cols-1";
+
+      modalContent.innerHTML = `
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pr-10">
+          <div class="flex items-center gap-4">
+            <div
+              class="relative h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-2xl border bg-obsidian shadow-lg p-1"
+              style="border-color: ${item.accent}88;"
+            >
+              <img
+                src="${thumbUrl}"
+                alt="${item.name}"
+                class="h-full w-full object-contain"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden h-full w-full items-center justify-center text-4xl">${item.icon}</div>
+            </div>
+            <div>
+              <span class="inline-block rounded-full border border-slate-700 bg-obsidian/80 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
+                ${item.series}
+              </span>
+              <h2 id="modalTitle" class="mt-1 font-display text-xl font-bold text-triforce sm:text-2xl">
+                ${item.name}
+              </h2>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            data-modal-action="favorite"
+            data-id="${item.id}"
+            class="rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+              isFav
+                ? "border-triforce bg-triforce/20 text-triforce"
+                : "border-slate-700 bg-obsidian/80 text-slate-300 hover:border-triforce/60"
+            }"
+          >
+            ${isFav ? "★ En favoritos" : "☆ Marcar favorito"}
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          ${item.types.map(t => `<span class="rounded-lg border border-slate-700/80 bg-sheikah px-2.5 py-1 text-xs text-slate-200">${t}</span>`).join("")}
+        </div>
+
+        <!-- Selector de juego dentro del modal (compacto para móvil) -->
+        <div class="grid grid-cols-4 gap-1.5 rounded-xl border border-slate-800 bg-obsidian/80 p-1">
+          ${[
+            { id: "all", label: "Todos" },
+            { id: "totk", label: "TotK" },
+            { id: "botw", label: "BotW" },
+            { id: "ootr", label: "OoT-R" }
+          ].map(tab => `
+            <button
+              type="button"
+              data-modal-tab="${tab.id}"
+              data-id="${item.id}"
+              class="rounded-lg py-2 text-xs font-semibold transition ${
+                state.modalGame === tab.id
+                  ? "bg-zonai/20 text-zonai border border-zonai/50"
+                  : "text-slate-400 hover:text-slate-200 border border-transparent"
+              }"
+            >
+              ${tab.label}
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 ${gridCols}">
+          ${showTotk ? `
+          <div class="rounded-2xl border border-zonai/30 bg-obsidian/70 p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h3 class="font-display text-sm font-bold text-zonai">Tears of the Kingdom</h3>
+            </div>
+            <ul class="space-y-1.5 text-xs text-slate-200">
+              ${item.totk.drops.map(d => `<li class="flex gap-2"><span class="text-zonai">•</span><span>${d}</span></li>`).join("")}
+            </ul>
+            <div class="rounded-xl border border-zonai/15 bg-zonai/5 p-2.5 text-[11px] leading-relaxed text-slate-300">
+              <strong class="text-zonai">Nota:</strong> ${item.totk.note}
+            </div>
+          </div>` : ""}
+
+          ${showBotw ? `
+          <div class="rounded-2xl border border-sheikah-cyan/30 bg-obsidian/70 p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h3 class="font-display text-sm font-bold text-sheikah-cyan">Breath of the Wild</h3>
+            </div>
+            <ul class="space-y-1.5 text-xs text-slate-200">
+              ${item.botw.drops.map(d => `<li class="flex gap-2"><span class="text-sheikah-cyan">•</span><span>${d}</span></li>`).join("")}
+            </ul>
+            <div class="rounded-xl border border-sheikah-cyan/15 bg-sheikah-cyan/5 p-2.5 text-[11px] leading-relaxed text-slate-300">
+              <strong class="text-sheikah-cyan">Nota:</strong> ${item.botw.note}
+            </div>
+          </div>` : ""}
+
+          ${showOotr ? `
+          <div class="rounded-2xl border border-triforce/30 bg-obsidian/70 p-4 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h3 class="font-display text-sm font-bold text-triforce">OoT Remake</h3>
+            </div>
+            <ul class="space-y-1.5 text-xs text-slate-200">
+              ${item.ootr.drops.map(d => `<li class="flex gap-2"><span class="text-triforce">•</span><span>${d}</span></li>`).join("")}
+            </ul>
+            <div class="rounded-xl border border-triforce/15 bg-triforce/5 p-2.5 text-[11px] leading-relaxed text-slate-300">
+              <strong class="text-triforce">Nota:</strong> ${item.ootr.note}
+            </div>
+          </div>` : ""}
+        </div>
+      `;
+
+      const modal = document.getElementById("detailModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("detailModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".game-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".game-tab").forEach(b => b.classList.remove("tab-active"));
+        btn.classList.add("tab-active");
+        state.game = btn.dataset.game;
+        renderGrid();
+      });
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    searchInput.addEventListener("input", () => {
+      state.search = searchInput.value;
+      clearSearchBtn.classList.toggle("hidden", !state.search);
+      renderGrid();
+    });
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      state.search = "";
+      clearSearchBtn.classList.add("hidden");
+      renderGrid();
+      searchInput.focus();
+    });
+
+    document.getElementById("seriesFilter").addEventListener("change", e => {
+      state.series = e.target.value;
+      renderGrid();
+    });
+
+    document.getElementById("typeFilter").addEventListener("change", e => {
+      state.type = e.target.value;
+      renderGrid();
+    });
+
+    document.getElementById("onlyFavoritesToggle").addEventListener("change", e => {
+      state.onlyFavorites = e.target.checked;
+      renderGrid();
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      state.search = "";
+      state.series = "all";
+      state.type = "all";
+      state.onlyFavorites = false;
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      document.getElementById("seriesFilter").value = "all";
+      document.getElementById("typeFilter").value = "all";
+      document.getElementById("onlyFavoritesToggle").checked = false;
+      renderGrid();
+    });
+
+    const tipsPanel = document.getElementById("tipsPanel");
+    document.getElementById("toggleTipsBtn").addEventListener("click", () => {
+      tipsPanel.classList.toggle("hidden");
+    });
+    document.getElementById("closeTipsBtn").addEventListener("click", () => {
+      tipsPanel.classList.add("hidden");
+    });
+
+    document.getElementById("amiiboGrid").addEventListener("click", e => {
+      const actionBtn = e.target.closest("button[data-action]");
+      if (actionBtn) {
+        e.stopPropagation();
+        const id = actionBtn.dataset.id;
+        if (actionBtn.dataset.action === "favorite") {
+          state.favorites.has(id) ? state.favorites.delete(id) : state.favorites.add(id);
+          showToast(state.favorites.has(id) ? "Añadido a favoritos" : "Quitado de favoritos");
+        }
+        saveState();
+        renderGrid();
+        return;
+      }
+
+      const card = e.target.closest("article[data-id]");
+      if (card) openModal(card.dataset.id);
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("detailModal").addEventListener("click", e => {
+      if (e.target.id === "detailModal") closeModal();
+      const tabBtn = e.target.closest("button[data-modal-tab]");
+      if (tabBtn) {
+        state.modalGame = tabBtn.dataset.modalTab;
+        openModal(tabBtn.dataset.id, true);
+        return;
+      }
+      const btn = e.target.closest("button[data-modal-action]");
+      if (btn) {
+        const id = btn.dataset.id;
+        if (btn.dataset.modalAction === "favorite") {
+          state.favorites.has(id) ? state.favorites.delete(id) : state.favorites.add(id);
+        }
+        saveState();
+        renderGrid();
+        openModal(id, true);
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    // Registrar Service Worker para que Android permita "Instalar aplicación"
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    updateCounters();
+    renderGrid();
+    loadRealAmiiboImages();
+  </script>
+</body>
+</html>
