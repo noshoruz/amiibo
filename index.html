@@ -110,6 +110,21 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <a
+            href="https://allmiibo.aolabs.cl/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-zonai/40 bg-zonai/10 px-3 py-1.5 text-xs font-semibold text-zonai transition hover:border-zonai hover:bg-zonai/20"
+            title="Abrir Allmiibo Manager"
+          >
+            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 fill-none stroke-current" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="8"></circle>
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M18 6l3-3M16 3h5v5"></path>
+            </svg>
+            <span>Allmiibo</span>
+          </a>
+
           <button
             id="favoritesBtn"
             type="button"
@@ -903,6 +918,7 @@
     };
 
     const realAmiiboImages = {};
+    const AMIIBO_CACHE_KEY = "zelda_amiiboapi_cache_v1";
 
     function loadFavorites() {
       try {
@@ -960,32 +976,85 @@
       return null;
     }
 
+    function applyAmiiboApiList(list) {
+      let updated = false;
+      for (const [id, matcher] of Object.entries(AMIIBO_API_MATCHERS)) {
+        const found = list.find(matcher);
+        if (found && found.image && realAmiiboImages[id] !== found.image) {
+          realAmiiboImages[id] = found.image;
+          updated = true;
+        }
+      }
+      return updated;
+    }
+
     async function loadRealAmiiboImages() {
+      // 1. Base inmediata con URLs directas de AmiiboAPI (misma fuente que Allmiibo)
       for (const [id, head] of Object.entries(AMIIBO_HEAD_CODES)) {
         const tail = AMIIBO_API_IDS[id];
         if (tail) {
           realAmiiboImages[id] = `https://raw.githubusercontent.com/N3evin/AmiiboAPI/master/images/icon_${head}-${tail}.png`;
         }
       }
+
+      // 2. Hidratar desde caché local si existe
+      try {
+        const cachedRaw = localStorage.getItem(AMIIBO_CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (cached && typeof cached === "object") {
+            Object.assign(realAmiiboImages, cached);
+          }
+        }
+      } catch {}
+
       renderGrid();
 
-      try {
-        const res = await fetch("https://www.amiiboapi.com/api/amiibo/");
-        if (!res.ok) return;
-        const data = await res.json();
-        const list = (data.amiibo || []).filter(
-          (a) => a.gameSeries === "The Legend of Zelda" || a.amiiboSeries === "Legend Of Zelda"
-        );
-        for (const [id, matcher] of Object.entries(AMIIBO_API_MATCHERS)) {
-          const found = list.find(matcher);
-          if (found && found.image) realAmiiboImages[id] = found.image;
-        }
-        renderGrid();
-      } catch {}
+      // 3. Consultar AmiiboAPI para obtener las URLs exactas de miniaturas
+      const endpoints = [
+        "https://www.amiiboapi.com/api/amiibo/?gameseries=0100",
+        "https://www.amiiboapi.com/api/amiibo/"
+      ];
+
+      for (const url of endpoints) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const rawList = Array.isArray(data.amiibo) ? data.amiibo : (data.amiibo ? [data.amiibo] : []);
+          const list = rawList.filter(
+            (a) => {
+              const gs = (a.gameSeries || "").toLowerCase();
+              const as = (a.amiiboSeries || "").toLowerCase();
+              return gs.includes("zelda") || as.includes("zelda") || as.includes("smash");
+            }
+          );
+          if (!list.length) continue;
+
+          if (applyAmiiboApiList(list)) {
+            try {
+              localStorage.setItem(AMIIBO_CACHE_KEY, JSON.stringify(realAmiiboImages));
+            } catch {}
+            renderGrid();
+            const modal = document.getElementById("detailModal");
+            const activeId = modal?.dataset.activeId;
+            if (modal && !modal.classList.contains("hidden") && activeId) {
+              openModal(activeId, true);
+            }
+            const favModal = document.getElementById("favoritesModal");
+            if (favModal && !favModal.classList.contains("hidden")) {
+              renderFavoritesModal();
+            }
+          }
+          break;
+        } catch {}
+      }
     }
 
     function getAmiiboThumb(item, size = 160) {
       if (realAmiiboImages[item.id]) return realAmiiboImages[item.id];
+      const rawUrl = buildAmiiboRawImageUrl(item.id);
+      if (rawUrl) return rawUrl;
       const accent = item.accent || "#38bdf8";
       const shortLabel = item.name.split("(")[0].trim().slice(0, 14);
       const svg = `
@@ -1009,6 +1078,7 @@
           src="${thumbUrl}"
           alt="${item.name}"
           loading="lazy"
+          data-amiibo-id="${item.id}"
           data-raw-url="${rawUrl}"
           class="${imgClass}"
           onerror="handleAmiiboImgError(this, '${safeRawUrl}')"
@@ -1022,11 +1092,39 @@
     window.handleAmiiboImgError = function (img, rawUrl) {
       if (!img) return;
       const fallback = img.nextElementSibling;
-      if (img.dataset.retried !== "1" && rawUrl && img.src !== rawUrl) {
+      const id = img.dataset.amiiboId;
+      const apiUrl = id ? realAmiiboImages[id] : null;
+      const tail = id ? AMIIBO_API_IDS[id] : null;
+      const apiDirectUrl = tail ? `https://www.amiiboapi.com/api/amiibo/?id=${tail}` : null;
+      const candidates = [apiUrl, rawUrl].filter(u => u && u !== img.src);
+
+      if (img.dataset.retried !== "1" && candidates.length > 0) {
         img.dataset.retried = "1";
-        img.src = rawUrl;
+        img.src = candidates[0];
         return;
       }
+
+      if (img.dataset.apiChecked !== "1" && apiDirectUrl && id) {
+        img.dataset.apiChecked = "1";
+        fetch(apiDirectUrl)
+          .then(r => r.ok ? r.json() : null)
+          .then(d => {
+            const imgUrl = d?.amiibo?.image;
+            if (imgUrl && imgUrl !== img.src) {
+              realAmiiboImages[id] = imgUrl;
+              img.src = imgUrl;
+            } else {
+              throw new Error("no image");
+            }
+          })
+          .catch(() => {
+            img.onerror = null;
+            img.style.display = "none";
+            if (fallback) fallback.style.display = "flex";
+          });
+        return;
+      }
+
       img.onerror = null;
       img.style.display = "none";
       if (fallback) {

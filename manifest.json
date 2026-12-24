@@ -1,26 +1,26 @@
 {
-  "name": "Códice Amiibo de Hyrule",
-  "short_name": "Amiibo Zelda",
-  "description": "Guía interactiva de drops de amiibo para Tears of the Kingdom, Breath of the Wild y Ocarina of Time Remake.",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#070b14",
-  "theme_color": "#070b14",
-  "lang": "es",
-  "icons": [
-    {
-      "src": "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23e60012'/%3E%3Crect x='14' y='66' width='164' height='60' rx='30' fill='none' stroke='%23ffffff' stroke-width='5'/%3E%3Ctext x='96' y='97' dominant-baseline='central' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='24' font-weight='800' fill='%23ffffff' textLength='132' lengthAdjust='spacingAndGlyphs'%3ENintendo%3C/text%3E%3C/svg%3E",
-      "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%23e60012'/%3E%3Crect x='38' y='176' width='436' height='160' rx='80' fill='none' stroke='%23ffffff' stroke-width='13'/%3E%3Ctext x='256' y='259' dominant-baseline='central' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='64' font-weight='800' fill='%23ffffff' textLength='352' lengthAdjust='spacingAndGlyphs'%3ENintendo%3C/text%3E%3C/svg%3E",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+"name": "Códice Amiibo de Hyrule",
+"short_name": "Amiibo Zelda",
+"description": "Guía interactiva de drops de amiibo para Tears of the Kingdom, Breath of the Wild y Ocarina of Time Remake.",
+"start_url": "./index.html",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#070b14",
+"theme_color": "#070b14",
+"lang": "es",
+"icons": [
+{
+"src": "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23070b14'/%3E%3Ccircle cx='96' cy='96' r='64' fill='%230d1526' stroke='%23e6c15c' stroke-width='6'/%3E%3Ccircle cx='96' cy='96' r='50' fill='none' stroke='%232ee59d' stroke-width='3' stroke-dasharray='10 8'/%3E%3Cpolygon points='96,60 116,94 76,94' fill='%23e6c15c'/%3E%3Cpolygon points='76,98 96,132 56,132' fill='%23e6c15c'/%3E%3Cpolygon points='116,98 136,132 96,132' fill='%23e6c15c'/%3E%3C/svg%3E",
+"sizes": "192x192",
+"type": "image/svg+xml",
+"purpose": "any maskable"
+},
+{
+"src": "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='116' fill='%23070b14'/%3E%3Ccircle cx='256' cy='256' r='172' fill='%230d1526' stroke='%23e6c15c' stroke-width='16'/%3E%3Ccircle cx='256' cy='256' r='134' fill='none' stroke='%232ee59d' stroke-width='8' stroke-dasharray='26 20'/%3E%3Cpolygon points='256,160 309,250 203,250' fill='%23e6c15c'/%3E%3Cpolygon points='203,260 256,350 150,350' fill='%23e6c15c'/%3E%3Cpolygon points='309,260 362,350 256,350' fill='%23e6c15c'/%3E%3C/svg%3E",
+"sizes": "512x512",
+"type": "image/svg+xml",
+"purpose": "any maskable"
+}
+]
 }
