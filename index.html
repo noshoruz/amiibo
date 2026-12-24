@@ -920,6 +920,11 @@
     const realAmiiboImages = {};
     const AMIIBO_CACHE_KEY = "zelda_amiiboapi_cache_v1";
 
+    // Imágenes locales guardadas en la carpeta ./img/
+    const LOCAL_AMIIBO_IMAGES = {
+      "totk-ganondorf": "./img/16_totk_ganondorf.jpg"
+    };
+
     function loadFavorites() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_FAVORITES);
@@ -1009,12 +1014,17 @@
 
     function createAmiiboImgHtml(item, size = 160, imgClass = "h-full w-full object-contain", fallbackClass = "text-2xl") {
       const thumbUrl = getAmiiboThumb(item, size);
+      const localUrl = LOCAL_AMIIBO_IMAGES[item.id];
+      const src = localUrl || thumbUrl;
+      const fallbackAttr = localUrl
+        ? ` onerror="this.onerror=null;this.src='${thumbUrl}';"`
+        : "";
       return `
         <img
-          src="${thumbUrl}"
+          src="${src}"
           alt="${item.name}"
           loading="lazy"
-          class="${imgClass}"
+          class="${imgClass}"${fallbackAttr}
         />
       `;
     }
